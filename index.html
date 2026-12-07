@@ -237,10 +237,12 @@ function filtrerCategorie(categorie) {
       card.dataset.categorie === categorie ? "block" : "none";
   });
 
-  multimedia: "📺 Multimédia",
-maison: "🏠 Maison",
-animaux: "🐶 Animaux",
-courses: "🛒 Courses"
+  const titres = {
+    multimedia: "📺 Multimédia",
+    maison: "🏠 Maison",
+    animaux: "🐶 Animaux",
+    courses: "🛒 Courses"
+  };
 
   document.getElementById("titre-produits").textContent =
     titres[categorie] || "Nos produits";
@@ -249,6 +251,7 @@ courses: "🛒 Courses"
     behavior: "smooth",
     block: "start"
   });
+}
 }
 </script>
 <a class="category" href="javascript:filtrerCategorie('multimedia')">📺 Multimédia</a>
