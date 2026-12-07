@@ -221,4 +221,76 @@ card.style.display=card.innerText.toLowerCase().includes(texte)?"block":"none";
 </script>
 
 </body>
+<section class="promotions">
+  <h2>🔥 Nos promotions</h2>
+
+  <div class="promo-container">
+
+    <div class="promo-card">
+      <span class="promo-badge">-20%</span>
+      <h3>Promotions alimentaires</h3>
+      <p>Découvrez les bonnes affaires du moment.</p>
+      <button onclick="alert('Promotions alimentaires bientôt disponibles')">
+        Voir les offres
+      </button>
+    </div>
+
+    <div class="promo-card">
+      <span class="promo-badge">BONS PLANS</span>
+      <h3>Électroménager</h3>
+      <p>Les meilleures réductions pour la maison.</p>
+      <button onclick="alert('Offres électroménager bientôt disponibles')">
+        Voir les offres
+      </button>
+    </div>
+
+    <div class="promo-card">
+      <span class="promo-badge">À SAISIR</span>
+      <h3>Catalogues magasins</h3>
+      <p>Retrouvez les catalogues des enseignes.</p>
+      <button onclick="alert('Catalogues bientôt disponibles')">
+        Voir les catalogues
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.promotions {
+  padding: 20px;
+  color: white;
+}
+
+.promotions h2 {
+  color: #20d68b;
+  font-size: 25px;
+}
+
+.promo-container {
+  display: grid;
+  gap: 15px;
+}
+
+.promo-card {
+  background: #17251f;
+  border: 1px solid #20d68b;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.promo-badge {
+  color: #20d68b;
+  font-weight: bold;
+}
+
+.promo-card button {
+  background: #20d68b;
+  color: #07140e;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+</style>
 </html>
