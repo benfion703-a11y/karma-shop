@@ -341,4 +341,82 @@ card.style.display=card.innerText.toLowerCase().includes(texte)?"block":"none";
   font-weight: bold;
 }
 </style>
+<section id="comparateur">
+<style>
+#comparateur {
+  background:#101820;
+  color:white;
+  padding:20px;
+  border-radius:18px;
+  margin:20px 0;
+  font-family:Arial,sans-serif;
+}
+#comparateur h2 {color:#35d07f;}
+#comparateur input, #comparateur select {
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  border-radius:8px;
+  border:0;
+  box-sizing:border-box;
+}
+#comparateur button {
+  background:#35d07f;
+  color:#07130c;
+  border:0;
+  padding:12px;
+  border-radius:8px;
+  font-weight:bold;
+  width:100%;
+}
+.prix-resultat {
+  background:#202d35;
+  padding:12px;
+  margin-top:10px;
+  border-radius:10px;
+}
+</style>
+
+<h2>⚖️ Comparateur de prix</h2>
+<p>Compare les prix de tes magasins.</p>
+
+<input id="produit" placeholder="Nom du produit">
+
+<input id="carrefour" type="number" step="0.01" placeholder="Prix Carrefour (€)">
+<input id="leclerc" type="number" step="0.01" placeholder="Prix Leclerc (€)">
+<input id="lidl" type="number" step="0.01" placeholder="Prix Lidl (€)">
+<input id="auchan" type="number" step="0.01" placeholder="Prix Auchan (€)">
+
+<button onclick="comparerPrix()">Comparer les prix</button>
+
+<div id="resultatPrix" class="prix-resultat">
+Les résultats apparaîtront ici.
+</div>
+
+<script>
+function comparerPrix() {
+  const magasins = [
+    ["Carrefour", Number(document.getElementById("carrefour").value)],
+    ["Leclerc", Number(document.getElementById("leclerc").value)],
+    ["Lidl", Number(document.getElementById("lidl").value)],
+    ["Auchan", Number(document.getElementById("auchan").value)]
+  ];
+
+  const valides = magasins.filter(m => m[1] > 0);
+
+  if (valides.length === 0) {
+    document.getElementById("resultatPrix").textContent =
+      "Entre au moins un prix pour comparer.";
+    return;
+  }
+
+  valides.sort((a, b) => a[1] - b[1]);
+
+  document.getElementById("resultatPrix").innerHTML =
+    "<strong>Meilleur prix : " + valides[0][0] +
+    " — " + valides[0][1].toFixed(2) + " €</strong><br><br>" +
+    valides.map(m => m[0] + " : " + m[1].toFixed(2) + " €").join("<br>");
+}
+</script>
+</section>
 </html>
