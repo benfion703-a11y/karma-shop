@@ -224,6 +224,28 @@ card.style.display=card.innerText.toLowerCase().includes(texte)?"block":"none";
 });
 }
 </script>
+<script>
+function filtrerCategorie(categorie) {
+  document.querySelectorAll("#products .card").forEach(card => {
+    card.style.display =
+      card.dataset.categorie === categorie ? "block" : "none";
+  });
+
+  const titres = {
+    multimedia: "📺 Multimédia",
+    maison: "🏠 Maison",
+    animaux: "🐶 Animaux"
+  };
+
+  document.getElementById("titre-produits").textContent =
+    titres[categorie] || "Nos produits";
+
+  document.getElementById("products").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+</script>
 <a class="category" href="javascript:filtrerCategorie('multimedia')">📺 Multimédia</a>
 <section id="categories" style="padding:20px;color:white;">
   <h2>🛍️ Explorer les catégories</h2>
