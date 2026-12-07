@@ -293,4 +293,52 @@ card.style.display=card.innerText.toLowerCase().includes(texte)?"block":"none";
   font-weight: bold;
 }
 </style>
+<section class="catalogues">
+  <h2>🛒 Catalogues des magasins</h2>
+
+  <div class="catalogue-grid">
+
+    <a href="https://www.carrefour.fr/catalogue"
+       target="_blank">🛍️ Carrefour</a>
+
+    <a href="https://www.e.leclerc/catalogues"
+       target="_blank">🛍️ E.Leclerc</a>
+
+    <a href="https://www.lidl.fr/c/catalogues/s10018741"
+       target="_blank">🛍️ Lidl</a>
+
+    <a href="https://www.auchan.fr/catalogue"
+       target="_blank">🛍️ Auchan</a>
+
+  </div>
+</section>
+
+<style>
+.catalogues {
+  padding: 20px;
+  color: white;
+}
+
+.catalogues h2 {
+  color: #20d68b;
+  margin-bottom: 18px;
+}
+
+.catalogue-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.catalogue-grid a {
+  background: #17251f;
+  border: 1px solid #20d68b;
+  border-radius: 14px;
+  padding: 20px 10px;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+}
+</style>
 </html>
