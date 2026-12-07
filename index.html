@@ -426,5 +426,19 @@ function comparerPrix() {
     Aucun favori pour le moment.
   </div>
 </section>
+<script>
+function ajouterFavori(nom) {
+  let favoris = JSON.parse(localStorage.getItem("karmaFavoris") || "[]");
+
+  if (!favoris.includes(nom)) {
+    favoris.push(nom);
+  }
+
+  localStorage.setItem("karmaFavoris", JSON.stringify(favoris));
+
+  document.getElementById("liste-favoris").innerHTML =
+    favoris.map(nom => "💚 " + nom).join("<br>");
+}
+</script>
 </body>
 </html>
