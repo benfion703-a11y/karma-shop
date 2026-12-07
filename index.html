@@ -237,11 +237,10 @@ function filtrerCategorie(categorie) {
       card.dataset.categorie === categorie ? "block" : "none";
   });
 
-  const titres = {
-    multimedia: "📺 Multimédia",
-    maison: "🏠 Maison",
-    animaux: "🐶 Animaux"
-  };
+  multimedia: "📺 Multimédia",
+maison: "🏠 Maison",
+animaux: "🐶 Animaux",
+courses: "🛒 Courses"
 
   document.getElementById("titre-produits").textContent =
     titres[categorie] || "Nos produits";
