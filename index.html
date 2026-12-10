@@ -474,7 +474,7 @@ const adresseFinale=adresse||"Adresse à préciser";
 
 return {
 nom:tags.name,
-adresse:adresse||ville||"Adresse non renseignée",
+adresse:adresseFinale,
 type:tags.amenity||tags.leisure||tags.tourism||"Lieu",
 lat:pLat,
 lon:pLon,
