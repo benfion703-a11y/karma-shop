@@ -400,11 +400,13 @@ const rayon=Number(document.getElementById("rayon-radar").value)*1000;
 
 statut.textContent="Position trouvée. Recherche des magasins...";
 
-const categories="supermarket|department_store|electronics|electrical|computer|mobile_phone|hardware|doityourself|garden_centre|sports|furniture|discount|general|variety_store|homeware|houseware|car_repair|tyres|car_parts";
-
-const enseignes="Carrefour|Leclerc|E.Leclerc|Lidl|Auchan|Intermarché|Super U|Boulanger|Electro Dépôt|Electro Depot|Darty|Fnac|BUT|Action|IKEA|Gifi|Centrakor|Leroy Merlin|Castorama|Brico Dépôt|Decathlon|Intersport|Norauto|Feu Vert";
-
 const requete=`[out:json][timeout:25];
+(
+nwr["shop"](around:${rayon},${lat},${lon});
+nwr["amenity"~"car_repair|fuel"](around:${rayon},${lat},${lon});
+nwr["name"~"Carrefour|Leclerc|Lidl|Auchan|Intermarché|Super U|Boulanger|Electro Dépôt|Electro Depot|Darty|Fnac|Action|IKEA|Gifi|Centrakor|Leroy Merlin|Castorama|Brico Dépôt|Decathlon|Intersport|Norauto|Feu Vert",i](around:${rayon},${lat},${lon});
+);
+out center tags;`;
 (
 node["shop"~"${categories}"](around:${rayon},${lat},${lon});
 way["shop"~"${categories}"](around:${rayon},${lat},${lon});
