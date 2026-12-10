@@ -440,6 +440,13 @@ navigator.geolocation.getCurrentPosition(async position=>{
 const lat=position.coords.latitude;
 const lon=position.coords.longitude;
 
+const rayonElement=document.getElementById("rayon-"+type);
+const rayon=rayonElement ? Number(rayonElement.value)*1000 : 20000;
+
+const rechercheElement=document.getElementById("recherche-"+type);
+const rechercheTexte=rechercheElement ? rechercheElement.value.trim().toLowerCase() : "";
+
+
 statut.textContent="Position trouvée. Recherche des établissements...";
 
 
