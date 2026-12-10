@@ -208,9 +208,23 @@ oninput="rechercher()">
 
 <section class="section" id="radar">
 <h2>📡 Radar des bonnes affaires</h2>
-<p>Repérez les réductions de notre sélection.</p>
-<button onclick="voirRadar()">Lancer le radar</button>
-<div class="result" id="resultatRadar">Prêt à rechercher les promotions enregistrées.</div>
+<p>Repère les magasins et leurs promotions autour de toi.</p>
+
+<label>Rayon : <span id="valeur-radar">20</span> km</label>
+
+<input type="range" id="rayon-radar"
+min="1" max="100" value="20"
+oninput="document.getElementById('valeur-radar').textContent=this.value">
+
+<button onclick="chercherMagasinsRadar()">
+📍 Lancer le radar
+</button>
+
+<div class="location-status" id="statut-radar">
+En attente de votre position GPS.
+</div>
+
+<div id="resultatRadar"></div>
 </section>
 
 <section class="section" id="restauration">
