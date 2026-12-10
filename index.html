@@ -560,25 +560,8 @@ arr.findIndex(x=>x.nom===lieu.nom&&x.lat===lieu.lat)===index
 !rechercheTexte ||
 (lieu.nom+" "+lieu.type+" "+lieu.adresse).toLowerCase().includes(rechercheTexte)
 );
-for(const lieu of uniques){
-if(lieu.adresse==="Adresse à préciser"){
-try{
-const url="https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+lieu.lat+"&lon="+lieu.lon;
-const reponse=await fetch(url);
-if(reponse.ok){
-const geo=await reponse.json();
-if(geo.address){
-const a=geo.address;
-lieu.adresse=[
-a.house_number,
-a.road||a.pedestrian||a.footway,
-a.postcode,
-a.city||a.town||a.village||a.municipality
-].filter(Boolean).join(" ")||"Adresse à préciser";
-}
-}
-}catch(e){}
-}
+
+
 }
 
 if(!uniques.length){
