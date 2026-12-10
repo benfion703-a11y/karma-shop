@@ -487,7 +487,8 @@ return;
 statut.textContent=uniques.length+" établissements trouvés.";
 
 resultat.innerHTML=uniques.map(lieu=>{
-const url="https://www.google.com/maps/dir/?api=1&destination="+lieu.lat+","+lieu.lon;
+const plans="https://maps.apple.com/?daddr="+lieu.lat+","+lieu.lon;
+const waze="https://waze.com/ul?ll="+lieu.lat+","+lieu.lon+"&navigate=yes";
 
 return `
 <div class="place">
