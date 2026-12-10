@@ -459,6 +459,8 @@ const pLon=el.lon??el.center?.lon;
 if(pLat==null||pLon==null||!tags.name)return null;
 
 const rue=tags["addr:street"]||"";
+const horaires=tags.opening_hours||"Horaires non renseignés";
+const telephone=tags.phone||tags["contact:phone"]||"Téléphone non renseigné";
 const numero=tags["addr:housenumber"]||"";
 const ville=tags["addr:city"]||tags["addr:town"]||tags["addr:village"]||"";
 const code=tags["addr:postcode"]||"";
