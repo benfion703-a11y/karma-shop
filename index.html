@@ -4,550 +4,489 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101c27">
-<title>KARMA SHOP - Promotions</title>
+<meta name="theme-color" content="#080b0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KARMA SHOP">
+<title>KARMA SHOP - Luxury Edition</title>
 
 <style>
+:root {
+  --black:#080b0a;
+  --panel:#151b18;
+  --gold:#d6ad55;
+  --green:#087b50;
+  --text:#f5f1e8;
+  --muted:#a6aaa3;
+}
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#101c27;
-color:white;
-padding-bottom:85px;
+body {
+  margin:0;
+  padding-bottom:90px;
+  background:var(--black);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
-header{
-padding:25px 20px;
-background:linear-gradient(135deg,#102b28,#101c27);
+header {
+  padding:25px 20px;
+  background:linear-gradient(135deg,#17251e,#080b0a);
+  border-bottom:1px solid #66522e;
 }
-.logo{
-font-size:30px;
-font-weight:900;
-letter-spacing:2px;
-color:#7ee5a0;
+.logo {
+  font-size:29px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:var(--gold);
 }
-.subtitle{color:#aab8b3;font-size:13px;margin-top:7px}
-.search{
-margin-top:22px;
-width:100%;
-padding:16px;
-border:1px solid #354b4a;
-border-radius:14px;
-background:#1c2b35;
-color:white;
-font-size:15px;
+.subtitle {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:8px;
 }
-h2{font-size:21px;margin:25px 20px 15px}
-.categories{
-display:flex;
-gap:10px;
-overflow-x:auto;
-padding:0 20px;
+.search {
+  width:100%;
+  padding:15px;
+  margin-top:22px;
+  border:1px solid #66522e;
+  border-radius:12px;
+  background:#151b18;
+  color:white;
+  font-size:15px;
 }
-.category{
-background:#203b35;
-padding:13px 17px;
-border-radius:13px;
-white-space:nowrap;
-color:#a4f0ba;
+h2 {
+  font-size:20px;
+  color:var(--gold);
+  margin:25px 20px 15px;
 }
-.hero{
-margin:20px;
-padding:25px;
-border-radius:20px;
-background:linear-gradient(120deg,#176747,#163b37);
+.hero {
+  margin:20px;
+  padding:25px;
+  border:1px solid #735b30;
+  border-radius:18px;
+  background:linear-gradient(135deg,#153d2d,#111b16);
 }
-.hero h2{margin:0 0 10px;font-size:25px}
-.hero p{color:#d1eadb}
-.tag{
-display:inline-block;
-background:#a2efb5;
-color:#103b29;
-padding:8px 13px;
-border-radius:20px;
-font-weight:bold;
-font-size:12px;
+.hero .tag {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
 }
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:13px;
-padding:0 16px;
+.hero h2 {
+  margin:15px 0 8px;
+  font-size:25px;
 }
-.card{
-background:#1d2b35;
-border-radius:16px;
-overflow:hidden;
-border:1px solid #34434a;
+.hero p {color:#c5d2c9;line-height:1.5}
+.categories {
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding:0 20px;
 }
-.picture{
-height:115px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:48px;
-background:#293e3d;
+.category {
+  flex-shrink:0;
+  background:#18231d;
+  border:1px solid #66522e;
+  color:var(--gold);
+  padding:13px;
+  border-radius:12px;
+  text-decoration:none;
 }
-.info{padding:13px}
-.store{font-size:11px;color:#a8c9b5}
-.product{font-weight:bold;margin:8px 0}
-.price{color:#83e9a1;font-size:21px;font-weight:bold}
-.old{color:#8d9b9d;text-decoration:line-through;font-size:12px}
-.discount{
-color:#ffcb78;
-font-size:12px;
-margin-top:5px;
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  padding:0 15px;
 }
-nav{
-position:fixed;
-bottom:0;
-left:0;
-width:100%;
-background:#172630;
-display:flex;
-justify-content:space-around;
-padding:13px 5px;
-border-top:1px solid #35434a;
+.card {
+  background:var(--panel);
+  border:1px solid #39382e;
+  border-radius:15px;
+  overflow:hidden;
 }
-nav a{
-color:#b4c3c4;
-text-decoration:none;
-font-size:11px;
-text-align:center;
+.picture {
+  height:105px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#202b24;
+  font-size:43px;
 }
-nav span{display:block;font-size:21px;margin-bottom:4px}
-footer{text-align:center;color:#71858a;padding:25px;font-size:11px}
+.info {padding:12px}
+.store {
+  color:var(--gold);
+  font-size:10px;
+}
+.product {font-weight:bold;margin:9px 0}
+.price {
+  color:#65d99b;
+  font-size:21px;
+  font-weight:bold;
+}
+.old {
+  color:#92978f;
+  text-decoration:line-through;
+  font-size:12px;
+}
+.discount {
+  color:var(--gold);
+  font-size:12px;
+  margin-top:5px;
+}
+button {
+  background:var(--gold);
+  color:#111;
+  border:0;
+  border-radius:9px;
+  padding:11px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:10px;
+}
+.card button {width:100%;font-size:11px}
+.section {
+  padding:20px;
+  margin:15px;
+  border:1px solid #4b402b;
+  border-radius:16px;
+  background:#111714;
+}
+.section h2 {margin:0 0 15px}
+.section input {
+  width:100%;
+  padding:13px;
+  margin:6px 0;
+  border-radius:9px;
+  border:1px solid #66522e;
+  background:#202822;
+  color:white;
+}
+.section button {width:100%}
+.link-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.link-grid a {
+  padding:16px 8px;
+  text-align:center;
+  background:#18231d;
+  border:1px solid #66522e;
+  color:var(--gold);
+  text-decoration:none;
+  border-radius:12px;
+  font-size:13px;
+}
+.result {
+  padding:12px;
+  background:#202822;
+  border-radius:10px;
+  margin-top:12px;
+  line-height:1.8;
+}
+#liste-favoris,#liste-courses {
+  line-height:2;
+  color:#e7d7ae;
+}
+nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+  background:#111714;
+  border-top:1px solid #66522e;
+  padding:12px 2px;
+  z-index:10;
+}
+nav a {
+  text-decoration:none;
+  color:var(--gold);
+  font-size:10px;
+  text-align:center;
+}
+nav span {display:block;font-size:20px;margin-bottom:4px}
+footer {
+  text-align:center;
+  padding:25px;
+  color:#777;
+  font-size:11px;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">KARMA SHOP</div>
-<div class="subtitle">LES BONNES AFFAIRES AU BON ENDROIT</div>
-
-<input class="search" id="search"
-placeholder="🔎 Rechercher un produit..."
-oninput="rechercher()">
+  <div class="logo">👑 KARMA SHOP</div>
+  <div class="subtitle">LUXURY SHOPPING EXPERIENCE</div>
+  <input class="search" id="search"
+  placeholder="🔎 Rechercher une bonne affaire..."
+  oninput="rechercher()">
 </header>
 
 <div class="hero">
-<span class="tag">BIENVENUE</span>
-<h2>Faites de belles économies !</h2>
-<p>Toutes vos bonnes affaires réunies au même endroit.</p>
+  <div class="tag">✦ COLLECTION EXCLUSIVE ✦</div>
+  <h2>Le shopping autrement.</h2>
+  <p>Découvrez les promotions, comparez les prix et faites des économies.</p>
 </div>
 
-<h2>Explorer les catégories</h2>
-
+<h2>Explorer les univers</h2>
 <div class="categories">
-<a class="category" href="javascript:filtrerCategorie('courses')">🛒 Courses</a>
-<a class="category" href="javascript:filtrerCategorie('multimedia')">📺 Multimédia</a>
-<a class="category" href="javascript:filtrerCategorie('maison')">🏡 Maison</a>
-<a class="category" href="javascript:filtrerCategorie('bricolage')">🔧 Bricolage</a>
-<a class="category" href="javascript:filtrerCategorie('animaux')">🐶 Animaux</a>
-<a class="category" href="javascript:filtrerCategorie('jardin')">🌳 Jardin</a>
+  <a class="category" href="javascript:filtrer('courses')">🛒 Courses</a>
+  <a class="category" href="javascript:filtrer('multimedia')">📺 Multimédia</a>
+  <a class="category" href="javascript:filtrer('maison')">🏡 Maison</a>
+  <a class="category" href="javascript:filtrer('bricolage')">🔧 Bricolage</a>
+  <a class="category" href="javascript:filtrer('animaux')">🐶 Animaux</a>
+  <a class="category" href="javascript:filtrer('jardin')">🌳 Jardin</a>
 </div>
 
-
-<h2 id="titre-produits">🔥 Nos exemples de promotions</h2>
-
+<h2 id="titre-produits">🔥 Sélection KARMA</h2>
 <div class="grid" id="products">
+
   <div class="card" data-categorie="jardin">
-  <div class="picture">🌳</div>
-  <div class="info">
-    <div class="product">Tondeuse à gazon</div>
-    <p>Exemple de promotion</p>
-    <div class="price">129,99 €</div>
-    <button onclick="ajouterFavori('Tondeuse à gazon')">❤️ Ajouter aux favoris</button>
+    <div class="picture">🌳</div>
+    <div class="info">
+      <div class="store">JARDIN</div>
+      <div class="product">Tondeuse à gazon</div>
+      <div class="price">129,99 €</div>
+      <button onclick="ajouterFavori('Tondeuse à gazon')">♡ Favoris</button>
+    </div>
   </div>
-</div>
-  
-  
-  
 
   <div class="card" data-categorie="bricolage">
-  <div class="picture">🔧</div>
-  <div class="info">
-    <div class="product">Perceuse sans fil</div>
-    <p>Exemple de promotion</p>
-    <div class="price">49,99 €</div>
-    <button onclick="ajouterFavori('Perceuse sans fil')">❤️ Ajouter aux favoris</button>
+    <div class="picture">🔧</div>
+    <div class="info">
+      <div class="store">BRICOLAGE</div>
+      <div class="product">Perceuse sans fil</div>
+      <div class="price">49,99 €</div>
+      <button onclick="ajouterFavori('Perceuse sans fil')">♡ Favoris</button>
+    </div>
   </div>
-</div>
-  
-  
-  
-  
+
   <div class="card" data-categorie="courses">
-  <h3>🥫 Pack de conserves</h3>
-  <p>Exemple de promotion</p>
-  <p>Prix : 4,99 €</p>
-  <button onclick="ajouterFavori('Pack de conserves')">❤️ Ajouter aux favoris</button>
+    <div class="picture">🥫</div>
+    <div class="info">
+      <div class="store">ALIMENTAIRE</div>
+      <div class="product">Pack de conserves</div>
+      <div class="price">4,99 €</div>
+      <button onclick="ajouterFavori('Pack de conserves')">♡ Favoris</button>
+    </div>
+  </div>
+
+  <div class="card" data-categorie="multimedia">
+    <div class="picture">📺</div>
+    <div class="info">
+      <div class="store">MULTIMÉDIA</div>
+      <div class="product">Téléviseur 4K</div>
+      <div class="price">399 €</div>
+      <div class="old">499 €</div>
+      <div class="discount">-20 %</div>
+      <button onclick="ajouterFavori('Téléviseur 4K')">♡ Favoris</button>
+    </div>
+  </div>
+
+  <div class="card" data-categorie="maison">
+    <div class="picture">☕</div>
+    <div class="info">
+      <div class="store">MAISON</div>
+      <div class="product">Machine à café</div>
+      <div class="price">79 €</div>
+      <div class="old">99 €</div>
+      <div class="discount">-20 %</div>
+      <button onclick="ajouterFavori('Machine à café')">♡ Favoris</button>
+    </div>
+  </div>
+
+  <div class="card" data-categorie="maison">
+    <div class="picture">🧹</div>
+    <div class="info">
+      <div class="store">MAISON</div>
+      <div class="product">Aspirateur</div>
+      <div class="price">129 €</div>
+      <div class="old">159 €</div>
+      <div class="discount">-19 %</div>
+      <button onclick="ajouterFavori('Aspirateur')">♡ Favoris</button>
+    </div>
+  </div>
+
+  <div class="card" data-categorie="animaux">
+    <div class="picture">🐶</div>
+    <div class="info">
+      <div class="store">ANIMAUX</div>
+      <div class="product">Accessoires chien</div>
+      <div class="price">15 €</div>
+      <div class="old">20 €</div>
+      <div class="discount">-25 %</div>
+      <button onclick="ajouterFavori('Accessoires chien')">♡ Favoris</button>
+    </div>
+  </div>
+
 </div>
 
-<div class="card" data-categorie="multimedia">
-  <button onclick="ajouterFavori('Téléviseur 4K')">💚 Ajouter aux favoris</button>
-<div class="picture">📺</div>
-<div class="info">
-<div class="store">MULTIMÉDIA</div>
-<div class="product">Téléviseur 4K</div>
-<div class="price">399 €</div>
-<div class="old">499 €</div>
-<div class="discount">-20 %</div>
-</div>
-</div>
+<section class="section" id="catalogues">
+  <h2>📖 Prospectus officiels</h2>
+  <p>Consultez les offres directement chez les enseignes.</p>
+  <div class="link-grid">
+    <a href="https://www.carrefour.fr/catalogue" target="_blank">🛒 Carrefour</a>
+    <a href="https://www.e.leclerc/catalogues" target="_blank">🛍️ Leclerc</a>
+    <a href="https://www.lidl.fr/c/catalogues/s10018741" target="_blank">🏪 Lidl</a>
+    <a href="https://www.auchan.fr/catalogue" target="_blank">🛒 Auchan</a>
+  </div>
+</section>
 
-<div class="card" data-categorie="maison">
-<div class="picture">☕</div>
-<div class="info">
-<div class="store">ÉLECTROMÉNAGER</div>
-<div class="product">Machine à café</div>
-<button onclick="ajouterFavori('Machine à café')">💚 Ajouter aux favoris</button>
-<div class="price">79 €</div>
-<div class="old">99 €</div>
-<div class="discount">-20 %</div>
-</div>
-</div>
+<section class="section" id="comparateur">
+  <h2>⚖️ Comparateur de prix</h2>
+  <input id="produit" placeholder="Nom du produit">
+  <input id="carrefour" type="number" min="0" step="0.01" placeholder="Prix Carrefour (€)">
+  <input id="leclerc" type="number" min="0" step="0.01" placeholder="Prix Leclerc (€)">
+  <input id="lidl" type="number" min="0" step="0.01" placeholder="Prix Lidl (€)">
+  <input id="auchan" type="number" min="0" step="0.01" placeholder="Prix Auchan (€)">
+  <button onclick="comparerPrix()">Comparer les prix</button>
+  <div class="result" id="resultatPrix">Entre les prix pour comparer.</div>
+</section>
 
-<div class="card" data-categorie="maison">
-<div class="picture">🧹</div>
-<div class="info">
-<div class="store">MAISON</div>
-<div class="product">Aspirateur</div>
-<button onclick="ajouterFavori('Aspirateur')">💚 Ajouter aux favoris</button>
-<div class="price">129 €</div>
-<div class="old">159 €</div>
-<div class="discount">-19 %</div>
-</div>
-</div>
+<section class="section" id="radar">
+  <h2>📡 Radar des bonnes affaires</h2>
+  <p>Repérez rapidement les réductions de notre sélection.</p>
+  <button onclick="voirRadar()">Lancer le radar</button>
+  <div class="result" id="resultatRadar">Prêt à rechercher les promotions enregistrées.</div>
+</section>
 
-<div class="card" data-categorie="animaux">
-<div class="picture">🐶</div>
-<div class="info">
-<div class="store">ANIMAUX</div>
-<div class="product">Accessoires chien</div>
-<button onclick="ajouterFavori('Accessoires chien')">💚 Ajouter aux favoris</button>
-<div class="price">15 €</div>
-<div class="old">20 €</div>
-<div class="discount">-25 %</div>
-</div>
-</div>
+<section class="section" id="courses">
+  <h2>🛒 Ma liste de courses</h2>
+  <input id="nouvelArticle" placeholder="Ajouter un article...">
+  <button onclick="ajouterArticle()">Ajouter à ma liste</button>
+  <div id="liste-courses" class="result">Ta liste est vide.</div>
+</section>
 
-</div>
+<section class="section" id="magasins">
+  <h2>📍 Trouver un magasin</h2>
+  <div class="link-grid">
+    <a href="https://www.google.com/maps/search/Carrefour+près+de+moi" target="_blank">Carrefour</a>
+    <a href="https://www.google.com/maps/search/Leclerc+près+de+moi" target="_blank">Leclerc</a>
+    <a href="https://www.google.com/maps/search/Lidl+près+de+moi" target="_blank">Lidl</a>
+    <a href="https://www.google.com/maps/search/Auchan+près+de+moi" target="_blank">Auchan</a>
+    <a href="https://www.google.com/maps/search/Action+près+de+moi" target="_blank">Action</a>
+  </div>
+</section>
+
+<section class="section" id="favoris">
+  <h2>♡ Mes favoris</h2>
+  <div id="liste-favoris" class="result">Aucun favori pour le moment.</div>
+</section>
 
 <footer>
-KARMA SHOP © 2026<br>
-Les bonnes affaires commencent ici.
+  KARMA SHOP © 2026<br>
+  LUXURY SHOPPING EXPERIENCE
 </footer>
 
 <nav>
-<a href="javascript:window.scrollTo(0,0)"><span>🏠</span>Accueil</a>
-<a href="javascript:void(0)" onclick="document.getElementById('catalogues').scrollIntoView({behavior:'smooth'})"><span>📖</span>Prospectus</a>
-<a href="javascript:void(0)" onclick="document.getElementById('comparateur').scrollIntoView({behavior:'auto',block:'start'})"><span>🔎</span>Comparer</a>
-<a href="javascript:void(0)" onclick="document.getElementById('magasins').scrollIntoView({behavior:'auto',block:'start'})"><span>📍</span>Magasins</a>
-<a href="javascript:void(0)" onclick="document.getElementById('favoris').scrollIntoView({behavior:'smooth'})"><span>❤️</span>Favoris</a>
+  <a href="#"><span>🏠</span>Accueil</a>
+  <a href="#catalogues"><span>📖</span>Prospectus</a>
+  <a href="#comparateur"><span>⚖️</span>Comparer</a>
+  <a href="#magasins"><span>📍</span>Magasins</a>
+  <a href="#favoris"><span>♡</span>Favoris</a>
 </nav>
 
 <script>
-function rechercher(){
-const texte=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll(".card").forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(texte)?"block":"none";
-});
-}
-</script>
-<script>
-function filtrerCategorie(categorie) {
+const lire = cle => {
+  try { return JSON.parse(localStorage.getItem(cle) || "[]"); }
+  catch(e) { return []; }
+};
+
+function rechercher() {
+  const texte = document.getElementById("search").value.toLowerCase();
   document.querySelectorAll("#products .card").forEach(card => {
-    card.style.display =
-      card.dataset.categorie === categorie ? "block" : "none";
-  });
-
-  const titres = {
-    multimedia: "📺 Multimédia",
-    maison: "🏠 Maison",
-    animaux: "🐶 Animaux",
-    bricolage: "🔧 Bricolage",
-    jardin: "🌳 Jardin"
-  };
-
-  document.getElementById("titre-produits").textContent =
-    titres[categorie] || "Nos produits";
-
-  document.getElementById("products").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
+    card.style.display = card.innerText.toLowerCase().includes(texte) ? "" : "none";
   });
 }
 
-</script>
-<a class="category" href="javascript:filtrerCategorie('multimedia')">📺 Multimédia</a>
-<section id="categories" style="padding:20px;color:white;">
-  <h2>🛍️ Explorer les catégories</h2>
-
-  <div class="catalogue-grid">
-    <a href="javascript:document.getElementById('comparateur').scrollIntoView()">📺 High-tech</a>
-    <a href="#comparateur">🏠 Maison</a>
-    <a href="#comparateur">🥫 Alimentaire</a>
-    <a href="#comparateur">🐶 Animaux</a>
-    <a href="#catalogues">🛒 Supermarchés</a>
-    <a href="#magasins">📍 Magasins</a>
-  </div>
-</section>
-
-
-<section class="promotions">
-  <h2>🔥 Nos promotions</h2>
-
-  <div class="promo-container">
-
-    <div class="promo-card">
-      <span class="promo-badge">-20%</span>
-      <h3>Promotions alimentaires</h3>
-      <p>Découvrez les bonnes affaires du moment.</p>
-      <button onclick="alert('Promotions alimentaires bientôt disponibles')">
-        Voir les offres
-      </button>
-    </div>
-
-    <div class="promo-card">
-      <span class="promo-badge">BONS PLANS</span>
-      <h3>Électroménager</h3>
-      <p>Les meilleures réductions pour la maison.</p>
-      <button onclick="alert('Offres électroménager bientôt disponibles')">
-        Voir les offres
-      </button>
-    </div>
-
-    <div class="promo-card">
-      <span class="promo-badge">À SAISIR</span>
-      <h3>Catalogues magasins</h3>
-      <p>Retrouvez les catalogues des enseignes.</p>
-      <button onclick="alert('Catalogues bientôt disponibles')">
-        Voir les catalogues
-      </button>
-    </div>
-
-  </div>
-</section>
-
-<style>
-.promotions {
-  padding: 20px;
-  color: white;
+function filtrer(categorie) {
+  document.querySelectorAll("#products .card").forEach(card => {
+    card.style.display = card.dataset.categorie === categorie ? "" : "none";
+  });
+  document.getElementById("titre-produits").textContent = "✦ " + categorie.toUpperCase();
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+  document.getElementById("search").value = "";
 }
 
-.promotions h2 {
-  color: #20d68b;
-  font-size: 25px;
+function ajouterFavori(nom) {
+  let favoris = lire("karmaFavoris");
+  if (!favoris.includes(nom)) favoris.push(nom);
+  localStorage.setItem("karmaFavoris", JSON.stringify(favoris));
+  afficherFavoris();
 }
 
-.promo-container {
-  display: grid;
-  gap: 15px;
+function afficherFavoris() {
+  const favoris = lire("karmaFavoris");
+  document.getElementById("liste-favoris").innerHTML = favoris.length
+    ? favoris.map(n => "💚 " + echapper(n)).join("<br>")
+    : "Aucun favori pour le moment.";
 }
 
-.promo-card {
-  background: #17251f;
-  border: 1px solid #20d68b;
-  border-radius: 16px;
-  padding: 20px;
-}
-
-.promo-badge {
-  color: #20d68b;
-  font-weight: bold;
-}
-
-.promo-card button {
-  background: #20d68b;
-  color: #07140e;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 10px;
-  font-weight: bold;
-}
-</style>
-<section id="catalogues" class="catalogues">
-  <div class="promo-card">
-  <div class="picture">🛒</div>
-  <h3>Promotions Carrefour</h3>
-  <p>Découvre les offres officielles du moment.</p>
-  <a href="https://www.carrefour.fr/offres-du-moment" target="_blank">
-    Voir les promotions
-  </a>
-</div>
-  <h2>🛒 Catalogues et vraies promotions</h2>
-<p>Découvrez les offres directement chez Carrefour.</p>
-<a href="https://www.carrefour.fr/catalogue" target="_blank">
-  🟢 Voir les promotions Carrefour
-</a>
-
-  <div class="catalogue-grid">
-
-    <a href="https://www.carrefour.fr/catalogue"
-       target="_blank">🛍️ Carrefour</a>
-
-    <a href="https://www.e.leclerc/catalogues"
-       target="_blank">🛍️ E.Leclerc</a>
-
-    <a href="https://www.lidl.fr/c/catalogues/s10018741"
-       target="_blank">🛍️ Lidl</a>
-
-    <a href="https://www.auchan.fr/catalogue"
-       target="_blank">🛍️ Auchan</a>
-
-  </div>
-</section>
-
-<style>
-.catalogues {
-  padding: 20px;
-  color: white;
-}
-
-.catalogues h2 {
-  color: #20d68b;
-  margin-bottom: 18px;
-}
-.catalogues > a {
-  display: block;
-  background: #20d68b;
-  color: #07140e;
-  padding: 15px;
-  margin: 15px 0;
-  border-radius: 12px;
-  text-align: center;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.catalogue-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.catalogue-grid a {
-  background: #17251f;
-  border: 1px solid #20d68b;
-  border-radius: 14px;
-  padding: 20px 10px;
-  color: white;
-  text-align: center;
-  text-decoration: none;
-  font-weight: bold;
-}
-</style>
-<section id="magasins" style="padding:20px;color:white;background:#101c27;scroll-margin-top:20px;">
-  <h2>📍 Nos magasins</h2>
-  <p>Retrouvez vos enseignes préférées.</p>
-
-  <div class="catalogue-grid">
-    <a href="https://www.google.com/maps/search/Carrefour+près+de+moi" target="_blank">🛒 Carrefour</a>
-    <a href="https://www.google.com/maps/search/Leclerc+près+de+moi" target="_blank">🛍️ E.Leclerc</a>
-    <a href="https://www.google.com/maps/search/Lidl+près+de+moi" target="_blank">🏪 Lidl</a>
-    <a href="https://www.google.com/maps/search/Auchan+près+de+moi" target="_blank">🛒 Auchan</a>
-    <a href="https://www.google.com/maps/search/Action+près+de+moi" target="_blank">🏬 Action</a>
-  </div>
-</section>
-<section id="comparateur">
-<style>
-#comparateur {
-  background:#101820;
-  color:white;
-  padding:20px;
-  border-radius:18px;
-  margin:20px 0;
-  font-family:Arial,sans-serif;
-}
-#comparateur h2 {color:#35d07f;}
-#comparateur input, #comparateur select {
-  width:100%;
-  padding:12px;
-  margin:7px 0;
-  border-radius:8px;
-  border:0;
-  box-sizing:border-box;
-}
-#comparateur button {
-  background:#35d07f;
-  color:#07130c;
-  border:0;
-  padding:12px;
-  border-radius:8px;
-  font-weight:bold;
-  width:100%;
-}
-.prix-resultat {
-  background:#202d35;
-  padding:12px;
-  margin-top:10px;
-  border-radius:10px;
-}
-</style>
-
-<h2>⚖️ Comparateur de prix</h2>
-<p>Compare les prix de tes magasins.</p>
-
-<input id="produit" placeholder="Nom du produit">
-
-<input id="carrefour" type="number" step="0.01" placeholder="Prix Carrefour (€)">
-<input id="leclerc" type="number" step="0.01" placeholder="Prix Leclerc (€)">
-<input id="lidl" type="number" step="0.01" placeholder="Prix Lidl (€)">
-<input id="auchan" type="number" step="0.01" placeholder="Prix Auchan (€)">
-
-<button onclick="comparerPrix()">Comparer les prix</button>
-
-<div id="resultatPrix" class="prix-resultat">
-Les résultats apparaîtront ici.
-</div>
-
-<script>
 function comparerPrix() {
-  const magasins = [
-    ["Carrefour", Number(document.getElementById("carrefour").value)],
-    ["Leclerc", Number(document.getElementById("leclerc").value)],
-    ["Lidl", Number(document.getElementById("lidl").value)],
-    ["Auchan", Number(document.getElementById("auchan").value)]
-  ];
+  const noms = ["Carrefour","Leclerc","Lidl","Auchan"];
+  const ids = ["carrefour","leclerc","lidl","auchan"];
+  const valeurs = ids.map((id,i) => ({
+    nom:noms[i],
+    prix:parseFloat(document.getElementById(id).value)
+  })).filter(x => Number.isFinite(x.prix) && x.prix > 0);
 
-  const valides = magasins.filter(m => m[1] > 0);
-
-  if (valides.length === 0) {
-    document.getElementById("resultatPrix").textContent =
-      "Entre au moins un prix pour comparer.";
+  if (!valeurs.length) {
+    document.getElementById("resultatPrix").textContent = "Entre au moins un prix valide.";
     return;
   }
-
-  valides.sort((a, b) => a[1] - b[1]);
-
+  valeurs.sort((a,b) => a.prix-b.prix);
+  const ecart = valeurs[valeurs.length-1].prix-valeurs[0].prix;
   document.getElementById("resultatPrix").innerHTML =
-    "<strong>Meilleur prix : " + valides[0][0] +
-    " — " + valides[0][1].toFixed(2) + " €</strong><br><br>" +
-    valides.map(m => m[0] + " : " + m[1].toFixed(2) + " €").join("<br>");
+    "<strong>🏆 Meilleur prix : "+valeurs[0].nom+" — "+valeurs[0].prix.toFixed(2)+" €</strong><br>"+
+    valeurs.map(x=>x.nom+" : "+x.prix.toFixed(2)+" €").join("<br>")+
+    "<br>Écart maximal : "+ecart.toFixed(2)+" €";
 }
-</script>
-</section>
-          <section id="favoris"style="padding:20px;background:#101c27;color:white;scroll-margin-top:20px;">
-  <h2>💚 Mes favoris</h2>
-  <div id="liste-favoris">
-    Aucun favori pour le moment.
-  </div>
-</section>
-<script>
-function ajouterFavori(nom) {
-  let favoris = JSON.parse(localStorage.getItem("karmaFavoris") || "[]");
 
-  if (!favoris.includes(nom)) {
-    favoris.push(nom);
-  }
-
-  localStorage.setItem("karmaFavoris", JSON.stringify(favoris));
-
-  document.getElementById("liste-favoris").innerHTML =
-    favoris.map(nom => "💚 " + nom).join("<br>");
+function voirRadar() {
+  const cartes = [...document.querySelectorAll("#products .card")];
+  const offres = cartes.filter(c => c.querySelector(".discount"));
+  document.getElementById("resultatRadar").innerHTML = offres.length
+    ? "✦ Promotions de la sélection :<br>"+offres.map(c=> "• "+echapper(c.querySelector(".product").textContent)+" — "+echapper(c.querySelector(".discount").textContent)).join("<br>")
+    : "Aucune réduction indiquée dans la sélection.";
 }
+
+function ajouterArticle() {
+  const champ = document.getElementById("nouvelArticle");
+  const article = champ.value.trim();
+  if (!article) return;
+  const liste = lire("karmaCourses");
+  liste.push(article);
+  localStorage.setItem("karmaCourses",JSON.stringify(liste));
+  champ.value = "";
+  afficherCourses();
+}
+
+function afficherCourses() {
+  const liste = lire("karmaCourses");
+  document.getElementById("liste-courses").innerHTML = liste.length
+    ? liste.map((n,i)=>'<div>☐ '+echapper(n)+' <button onclick="supprimerArticle('+i+')">✕</button></div>').join("")
+    : "Ta liste est vide.";
+}
+
+function supprimerArticle(i) {
+  const liste = lire("karmaCourses");
+  liste.splice(i,1);
+  localStorage.setItem("karmaCourses",JSON.stringify(liste));
+  afficherCourses();
+}
+
+function echapper(texte) {
+  return String(texte).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+afficherFavoris();
+afficherCourses();
 </script>
+
 </body>
 </html>
+
