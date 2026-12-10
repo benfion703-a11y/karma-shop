@@ -463,7 +463,14 @@ const numero=tags["addr:housenumber"]||"";
 const ville=tags["addr:city"]||tags["addr:town"]||tags["addr:village"]||"";
 const code=tags["addr:postcode"]||"";
 
-const adresse=[numero,rue,code,ville].filter(Boolean).join(" ");
+const adresse=[
+numero,
+rue,
+code,
+ville
+].filter(Boolean).join(" ");
+
+const adresseFinale=adresse||"Adresse à préciser";
 
 return {
 nom:tags.name,
