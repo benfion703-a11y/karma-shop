@@ -419,17 +419,27 @@ const lon=position.coords.longitude;
 
 statut.textContent="Position trouvée. Recherche des établissements...";
 
+
 const filtre=type==="restauration" ? `
 node["amenity"~"restaurant|fast_food|cafe|food_court"](around:10000,${lat},${lon});
 way["amenity"~"restaurant|fast_food|cafe|food_court"](around:10000,${lat},${lon});
+` : type==="cinema" ? `
+node["amenity"~"cinema|bowling_alley|theatre|arts_centre"](around:20000,${lat},${lon});
+way["amenity"~"cinema|bowling_alley|theatre|arts_centre"](around:20000,${lat},${lon});
+` : type==="sports" ? `
+node["leisure"~"sports_centre|stadium|pitch|track|fitness_centre"](around:20000,${lat},${lon});
+way["leisure"~"sports_centre|stadium|pitch|track|fitness_centre"](around:20000,${lat},${lon});
+node["building"="sports_hall"](around:20000,${lat},${lon});
+way["building"="sports_hall"](around:20000,${lat},${lon});
 ` : `
-node["amenity"~"cinema|arts_centre|museum|theatre|bowling_alley"](around:20000,${lat},${lon});
-way["amenity"~"cinema|arts_centre|museum|theatre|bowling_alley"](around:20000,${lat},${lon});
-node["leisure"~"park|sports_centre|water_park|golf_course|stadium"](around:20000,${lat},${lon});
-way["leisure"~"park|sports_centre|water_park|golf_course|stadium"](around:20000,${lat},${lon});
+node["leisure"~"park|water_park|golf_course"](around:20000,${lat},${lon});
+way["leisure"~"park|water_park|golf_course"](around:20000,${lat},${lon});
 node["tourism"~"museum|zoo|theme_park|attraction"](around:20000,${lat},${lon});
 way["tourism"~"museum|zoo|theme_park|attraction"](around:20000,${lat},${lon});
+node["amenity"="museum"](around:20000,${lat},${lon});
+way["amenity"="museum"](around:20000,${lat},${lon});
 `;
+
 
 const requete=`[out:json][timeout:30];(${filtre});out center tags;`;
 
