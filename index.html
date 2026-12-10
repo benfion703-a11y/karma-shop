@@ -383,111 +383,41 @@ Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
 return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 }
 
+
 async function chercherLieux(type){
 const statut=document.getElementById("statut-"+type);
 const resultat=document.getElementById("resultats-"+type);
+
 statut.textContent="Recherche de votre position...";
 resultat.innerHTML="";
 
 if(!navigator.geolocation){
-statut.textContent="La géolocalisation n'est pas disponible sur cet appareil.";
+statut.textContent="La géolocalisation n'est pas disponible.";
 return;
 }
 
-navigator.geolocation.getCurrentPosition(async position=>{
+navigator.geolocation.getCurrentPosition(position=>{
 const lat=position.coords.latitude;
 const lon=position.coords.longitude;
-statut.textContent="Position trouvée. Recherche des lieux à proximité...";
 
-let filtre;
-if(type==="restauration"){
-filtre=`
-node["amenity"~"restaurant|fast_food|cafe|food_court"](around:5000,${lat},${lon});
-way["amenity"~"restaurant|fast_food|cafe|food_court"](around:5000,${lat},${lon});
-relation["amenity"~"restaurant|fast_food|cafe|food_court"](around:5000,${lat},${lon});
+const recherche=type==="restauration"
+?"restaurants cafés fast-food"
+:"cinémas bowling musées parcs loisirs";
+
+const url="https://www.google.com/maps/search/?api=1&query="+
+encodeURIComponent(recherche+" près de "+lat+","+lon);
+
+statut.textContent="Position trouvée ! Recherche prête.";
+
+resultat.innerHTML=`
+<div class="place">
+<div class="place-name">👑 Lieux à proximité</div>
+<div class="place-type">${recherche}</div>
+<a href="${url}" target="_blank" rel="noopener">
+Voir les lieux autour de moi ↗
+</a>
+</div>
 `;
-}else{
-filtre=`
-node["amenity"~"cinema|arts_centre|museum|theatre|bowling_node["amenity"~"cinema|arts_centre|museum|theatre|bowling_alley|community_centre"](around:15000,${lat},${lon});
-way["amenity"~"cinema|arts_centre|museum|theatre|bowling_alley|community_centre"](around:15000,${lat},${lon});
-node["leisure"~"park|sports_centre|water_park|miniature_golf|fitness_centre|golf_course|stadium"](around:15000,${lat},${lon});
-way["leisure"~"park|sports_centre|water_park|miniature_golf|fitness_centre|golf_course|stadium"](around:15000,${lat},${lon});
-node["tourism"~"museum|zoo|theme_park|attraction"](around:15000,${lat},${lon});
-way["tourism"~"museum|zoo|theme_park|attraction"](around:15000,${lat},${lon});
-`;
-}
-
-const requete=`[out:json][timeout:25];(${filtre});out center tags;`;
-
-const endpoints=[
-"https://overpass-api.de/api/interpreter",
-"https://overpass.kumi.systems/api/interpreter",
-"https://overpass.nchc.org.tw/api/interpreter"
-];
-
-let data=null;
-
-for(const endpoint of endpoints){
-  try{
-    const url=endpoint+"?data="+encodeURIComponent(requete);
-
-    const response=await fetch(url,{
-      method:"GET",
-      headers:{
-        "Accept":"application/json"
-      }
-    });
-
-    if(!response.ok)continue;
-
-    const resultatAPI=await response.json();
-
-    if(Array.isArray(resultatAPI.elements)){
-      data=resultatAPI;
-      break;
-    }
-  }catch(e){
-    continue;
-  }
-}
-
-if(!data){
-  statut.textContent="Serveurs momentanément indisponibles. Réessaie dans quelques instants.";
-  return;
-}
-
-const lieux=(data.elements||[]).map(el=>{
-const tags=el.tags||{};
-const pLat=el.lat??el.center?.lat;
-const pLon=el.lon??el.center?.lon;
-if(pLat==null||pLon==null)return null;
-return{
-nom:tags.name||tags.brand||"Lieu sans nom",
-type:tags.amenity||tags.leisure||"Lieu",
-lat:pLat,lon:pLon,
-distance:distanceKm(lat,lon,pLat,pLon)
-};
-}).filter(Boolean).sort((a,b)=>a.distance-b.distance);
-
-const uniques=lieux.filter((lieu,index,arr)=>
-arr.findIndex(x=>x.nom===lieu.nom&&x.lat===lieu.lat)===index
-).slice(0,25);
-
-if(!uniques.length){
-statut.textContent="Aucun lieu trouvé dans la zone recherchée.";
-return;
-}
-
-statut.textContent=uniques.length+" lieux trouvés autour de vous.";
-resultat.innerHTML=uniques.map(lieu=>{
-const url="https://www.google.com/maps/dir/?api=1&destination="+lieu.lat+","+lieu.lon;
-return `<div class="place">
-<div class="place-name">${echapper(lieu.nom)}</div>
-<div class="place-type">${echapper(lieu.type.replaceAll("_"," "))}</div>
-<div class="place-distance">📍 ${lieu.distance.toFixed(1)} km</div>
-<a href="${url}" target="_blank" rel="noopener">Voir l'itinéraire ↗</a>
-</div>`;
-}).join("");
 
 },error=>{
 statut.textContent=error.code===1
@@ -495,6 +425,7 @@ statut.textContent=error.code===1
 :"Impossible de récupérer ta position. Réessaie.";
 },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 }
+
 
 afficherFavoris();
 afficherCourses();
