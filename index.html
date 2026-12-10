@@ -422,21 +422,41 @@ const endpoints=[
 ];
 
 let data=null;
+const endpoints=[
+"https://overpass-api.de/api/interpreter",
+"https://overpass.kumi.systems/api/interpreter",
+"https://overpass.private.coffee/api/interpreter",
+"https://overpass.nchc.org.tw/api/interpreter"
+];
+
+let data=null;
+
 for(const endpoint of endpoints){
-try{
-const response=await fetch(endpoint,{
-method:"POST",
-body:"data="+encodeURIComponent(requete)
-});
-if(!response.ok)continue;
-data=await response.json();
-break;
-}catch(e){}
+  try{
+    const response=await fetch(endpoint,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      body:new URLSearchParams({data:requete}).toString()
+    });
+
+    if(!response.ok)continue;
+
+    const resultatAPI=await response.json();
+
+    if(Array.isArray(resultatAPI.elements)){
+      data=resultatAPI;
+      break;
+    }
+  }catch(e){
+    continue;
+  }
 }
 
 if(!data){
-statut.textContent="Recherche momentanément indisponible. Réessaie dans quelques instants.";
-return;
+  statut.textContent="Serveurs momentanément indisponibles. Réessaie dans quelques instants.";
+  return;
 }
 
 const lieux=(data.elements||[]).map(el=>{
