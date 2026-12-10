@@ -546,6 +546,9 @@ distance:distanceKm(lat,lon,pLat,pLon)
 
 const uniques=lieux.filter((lieu,index,arr)=>
 arr.findIndex(x=>x.nom===lieu.nom&&x.lat===lieu.lat)===index
+).filter(lieu=>
+!rechercheTexte ||
+(lieu.nom+" "+lieu.type+" "+lieu.adresse).toLowerCase().includes(rechercheTexte)
 ).slice(0,30);
 for(const lieu of uniques){
 if(lieu.adresse==="Adresse à préciser"){
