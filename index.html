@@ -408,10 +408,12 @@ relation["amenity"~"restaurant|fast_food|cafe|food_court"](around:5000,${lat},${
 `;
 }else{
 filtre=`
-node["amenity"~"cinema|arts_centre|museum|theatre|bowling_alley"](around:10000,${lat},${lon});
-node["leisure"~"park|sports_centre|water_park|miniature_golf|escape_game"](around:10000,${lat},${lon});
-way["amenity"~"cinema|arts_centre|museum|theatre|bowling_alley"](around:10000,${lat},${lon});
-way["leisure"~"park|sports_centre|water_park|miniature_golf|escape_game"](around:10000,${lat},${lon});
+node["amenity"~"cinema|arts_centre|museum|theatre|bowling_alley|community_centre"](around:15000,$DIL0,$DIL1);
+way["amenity"~"cinema|arts_centre|museum|theatre|bowling_alley|community_centre"](around:15000,$DIL2,$DIL3);
+node["leisure"~"park|sports_centre|water_park|miniature_golf|fitness_centre|golf_course|stadium"](around:15000,$DIL4,$DIL5);
+way["leisure"~"park|sports_centre|water_park|miniature_golf|fitness_centre|golf_course|stadium"](around:15000,$DIL6,$DIL7);
+node["tourism"~"museum|zoo|theme_park|attraction"](around:15000,$DIL8,$DIL9);
+way["tourism"~"museum|zoo|theme_park|attraction"](around:15000,$DIL10,$DIL11);
 `;
 }
 
