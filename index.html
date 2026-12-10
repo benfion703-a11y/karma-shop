@@ -428,12 +428,13 @@ let data=null;
 
 for(const endpoint of endpoints){
   try{
-    const response=await fetch(endpoint,{
-      method:"POST",
+    const url=endpoint+"?data="+encodeURIComponent(requete);
+
+    const response=await fetch(url,{
+      method:"GET",
       headers:{
-        "Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"
-      },
-      body:new URLSearchParams({data:requete}).toString()
+        "Accept":"application/json"
+      }
     });
 
     if(!response.ok)continue;
