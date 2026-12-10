@@ -555,10 +555,6 @@ arr.findIndex(x=>x.nom===lieu.nom&&x.lat===lieu.lat)===index
 ).filter(lieu=>
 !rechercheTexte ||
 (lieu.nom+" "+lieu.type+" "+lieu.adresse).toLowerCase().includes(rechercheTexte)
-).filter(lieu=>
-!rechercheTexte ||
-lieu.nom.toLowerCase().includes(rechercheTexte) ||
-lieu.type.toLowerCase().includes(rechercheTexte)
 );
 for(const lieu of uniques){
 if(lieu.adresse==="Adresse à préciser"){
