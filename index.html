@@ -451,18 +451,17 @@ statut.textContent="Position trouvée. Recherche des établissements...";
 
 
 
+
 const filtre=type==="restauration" ? `
-: type==="cinema" ? `
-node["amenity"="cinema"](around:$DIL0,$DIL1,$DIL2);
-way["amenity"="cinema"](around:$DIL3,$DIL4,$DIL5);
-node["leisure"="bowling_alley"](around:$DIL6,$DIL7,$DIL8);
-way["leisure"="bowling_alley"](around:$DIL9,$DIL10,$DIL11);
-node["amenity"~"theatre|arts_centre"](around:$DIL12,$DIL13,$DIL14);
-way["amenity"~"theatre|arts_centre"](around:$DIL15,$DIL16,$DIL17);
-`
+node["amenity"~"restaurant|fast_food|cafe|food_court"](around:10000,${lat},${lon});
+way["amenity"~"restaurant|fast_food|cafe|food_court"](around:10000,${lat},${lon});
 ` : type==="cinema" ? `
-node["amenity"~"cinema|bowling_alley|theatre|arts_centre"](around:${rayon},${lat},${lon});
-way["amenity"~"cinema|bowling_alley|theatre|arts_centre"](around:${rayon},${lat},${lon});
+node["amenity"="cinema"](around:${rayon},${lat},${lon});
+way["amenity"="cinema"](around:${rayon},${lat},${lon});
+node["leisure"="bowling_alley"](around:${rayon},${lat},${lon});
+way["leisure"="bowling_alley"](around:${rayon},${lat},${lon});
+node["amenity"~"theatre|arts_centre"](around:${rayon},${lat},${lon});
+way["amenity"~"theatre|arts_centre"](around:${rayon},${lat},${lon});
 ` : type==="sports" ? `
 node["leisure"~"sports_centre|stadium|pitch|track|fitness_centre"](around:${rayon},${lat},${lon});
 way["leisure"~"sports_centre|stadium|pitch|track|fitness_centre"](around:${rayon},${lat},${lon});
@@ -476,6 +475,7 @@ way["tourism"~"museum|zoo|theme_park|attraction"](around:${rayon},${lat},${lon})
 node["amenity"="museum"](around:${rayon},${lat},${lon});
 way["amenity"="museum"](around:${rayon},${lat},${lon});
 `;
+
 
 
 
