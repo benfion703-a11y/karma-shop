@@ -445,7 +445,7 @@ statut.textContent="Position trouvée. Recherche des établissements...";
 const filtre=type==="restauration" ? `
 node["amenity"~"restaurant|fast_food|cafe|food_court"](around:10000,${lat},${lon});
 way["amenity"~"restaurant|fast_food|cafe|food_court"](around:10000,${lat},${lon});
-` ` : type==="cinema" ? `
+` : type==="cinema" ? `
 node["amenity"="cinema"](around:${rayon},${lat},${lon});
 way["amenity"="cinema"](around:${rayon},${lat},${lon});
 node["leisure"="bowling_alley"](around:${rayon},${lat},${lon});
