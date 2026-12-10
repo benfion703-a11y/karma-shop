@@ -241,8 +241,14 @@ oninput="rechercher()">
 </section>
 
 <section class="section" id="activites">
+
+<section class="section">
 <h2>🎬 Cinéma & Bowling</h2>
 <p>Cinémas, bowling et salles de jeux près de vous.</p>
+<input id="recherche-cinema" placeholder="🔎 Rechercher un lieu...">
+<label>Rayon : <span id="valeur-cinema">20</span> km</label>
+<input type="range" id="rayon-cinema" min="1" max="100" value="20"
+oninput="document.getElementById('valeur-cinema').textContent=this.value">
 <button onclick="chercherLieux('cinema')">📍 Découvrir</button>
 <div class="location-status" id="statut-cinema">En attente de votre position GPS.</div>
 <div id="resultats-cinema"></div>
@@ -251,10 +257,27 @@ oninput="rechercher()">
 <section class="section">
 <h2>🏟️ Sports & Gymnases</h2>
 <p>Gymnases, stades, terrains et salles multisports.</p>
+<input id="recherche-sports" placeholder="🔎 Rechercher un lieu...">
+<label>Rayon : <span id="valeur-sports">20</span> km</label>
+<input type="range" id="rayon-sports" min="1" max="100" value="20"
+oninput="document.getElementById('valeur-sports').textContent=this.value">
 <button onclick="chercherLieux('sports')">📍 Découvrir</button>
 <div class="location-status" id="statut-sports">En attente de votre position GPS.</div>
 <div id="resultats-sports"></div>
 </section>
+
+<section class="section">
+<h2>🎯 Loisirs & Activités</h2>
+<p>Musées, parcs, escape games et autres sorties.</p>
+<input id="recherche-loisirs" placeholder="🔎 Rechercher un lieu...">
+<label>Rayon : <span id="valeur-loisirs">20</span> km</label>
+<input type="range" id="rayon-loisirs" min="1" max="100" value="20"
+oninput="document.getElementById('valeur-loisirs').textContent=this.value">
+<button onclick="chercherLieux('loisirs')">📍 Découvrir</button>
+<div class="location-status" id="statut-loisirs">En attente de votre position GPS.</div>
+<div id="resultats-loisirs"></div>
+</section>
+
 
 <section class="section">
 <h2>🎯 Loisirs & Activités</h2>
