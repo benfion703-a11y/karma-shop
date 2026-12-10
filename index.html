@@ -4,489 +4,485 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b0a">
+<meta name="theme-color" content="#080a09">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="KARMA SHOP">
-<title>KARMA SHOP - Luxury Edition</title>
+<title>KARMA SHOP - Luxury Prestige</title>
 
 <style>
-:root {
-  --black:#080b0a;
-  --panel:#151b18;
-  --gold:#d6ad55;
-  --green:#087b50;
-  --text:#f5f1e8;
-  --muted:#a6aaa3;
+:root{
+--black:#080a09;--panel:#141b16;--gold:#d6b56f;
+--gold2:#f1dfae;--green:#087b50;--text:#f7f2e8;
+--muted:#a6aaa3;--line:#66552f;
 }
 *{box-sizing:border-box}
-body {
-  margin:0;
-  padding-bottom:90px;
-  background:var(--black);
-  color:var(--text);
-  font-family:Arial,sans-serif;
+html{scroll-behavior:smooth}
+body{
+margin:0;padding-bottom:90px;color:var(--text);
+background:radial-gradient(ellipse at top,#1b3023,#080a09 55%);
+font-family:Arial,sans-serif;
 }
-header {
-  padding:25px 20px;
-  background:linear-gradient(135deg,#17251e,#080b0a);
-  border-bottom:1px solid #66522e;
+header{
+padding:27px 20px;
+background:linear-gradient(140deg,#203629,#090d0a);
+border-bottom:1px solid var(--line);
 }
-.logo {
-  font-size:29px;
-  font-weight:900;
-  letter-spacing:3px;
-  color:var(--gold);
+.logo{
+font-size:28px;font-weight:900;letter-spacing:3px;
+color:var(--gold);text-shadow:0 0 18px #d6b56f55;
 }
-.subtitle {
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:3px;
-  margin-top:8px;
+.subtitle{font-size:9px;letter-spacing:4px;color:var(--muted);margin-top:8px}
+.search,.section input{
+width:100%;padding:14px;margin-top:15px;
+border:1px solid var(--line);border-radius:12px;
+background:#151d17;color:white;font-size:14px;
 }
-.search {
-  width:100%;
-  padding:15px;
-  margin-top:22px;
-  border:1px solid #66522e;
-  border-radius:12px;
-  background:#151b18;
-  color:white;
-  font-size:15px;
+.hero{
+margin:18px;padding:25px;border:1px solid #927444;
+border-radius:20px;
+background:linear-gradient(130deg,#19432f,#111813);
+box-shadow:0 12px 30px #0008;
 }
-h2 {
-  font-size:20px;
-  color:var(--gold);
-  margin:25px 20px 15px;
+.tag{color:var(--gold2);font-size:10px;letter-spacing:3px}
+.hero h1{font:normal 29px Georgia,serif;color:var(--gold2);margin:17px 0 8px}
+.hero p{color:#c5d2c9;font-size:13px;line-height:1.6}
+h2{font:normal 21px Georgia,serif;color:var(--gold);margin:26px 20px 15px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:0 18px 8px}
+.category{
+flex-shrink:0;padding:12px 14px;border:1px solid var(--line);
+border-radius:12px;background:#19251d;color:var(--gold2);
+text-decoration:none;font-size:12px;
 }
-.hero {
-  margin:20px;
-  padding:25px;
-  border:1px solid #735b30;
-  border-radius:18px;
-  background:linear-gradient(135deg,#153d2d,#111b16);
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
+.card{
+overflow:hidden;border:1px solid var(--line);border-radius:16px;
+background:linear-gradient(145deg,#1b261e,#101511);
 }
-.hero .tag {
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:2px;
+.picture{
+height:105px;display:flex;align-items:center;justify-content:center;
+background:linear-gradient(145deg,#293b2d,#111813);font-size:42px;
 }
-.hero h2 {
-  margin:15px 0 8px;
-  font-size:25px;
+.info{padding:12px}
+.store{color:var(--gold);font-size:10px}
+.product{font-weight:bold;margin:9px 0;font-size:13px}
+.price{color:#72d69b;font-size:21px;font-weight:bold}
+.old{text-decoration:line-through;color:#92978f;font-size:12px}
+.discount{color:var(--gold);font-size:12px;margin-top:5px}
+button{
+background:linear-gradient(135deg,#f1dfae,#bd9146);
+color:#17130b;border:0;border-radius:10px;
+padding:12px;font-weight:bold;cursor:pointer;margin-top:10px;
 }
-.hero p {color:#c5d2c9;line-height:1.5}
-.categories {
-  display:flex;
-  gap:10px;
-  overflow-x:auto;
-  padding:0 20px;
+.card button{width:100%;font-size:11px}
+.section{
+padding:19px;margin:16px 15px;border:1px solid var(--line);
+border-radius:18px;background:linear-gradient(145deg,#172019,#0e130f);
+box-shadow:0 8px 24px #0005;
 }
-.category {
-  flex-shrink:0;
-  background:#18231d;
-  border:1px solid #66522e;
-  color:var(--gold);
-  padding:13px;
-  border-radius:12px;
-  text-decoration:none;
+.section h2{margin:0 0 12px}
+.section p{color:var(--muted);font-size:13px;line-height:1.5}
+.section input{margin:6px 0}
+.section button{width:100%}
+.link-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.link-grid a{
+padding:15px 8px;text-align:center;background:#1b2920;
+border:1px solid var(--line);color:var(--gold2);
+text-decoration:none;border-radius:12px;font-size:12px;
 }
-.grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  padding:0 15px;
+.result{
+padding:13px;background:#202822;border-radius:11px;
+margin-top:12px;line-height:1.7;font-size:13px;
 }
-.card {
-  background:var(--panel);
-  border:1px solid #39382e;
-  border-radius:15px;
-  overflow:hidden;
+.location-status{color:var(--gold2);font-size:12px;margin-top:10px}
+.place{
+padding:13px;margin-top:10px;border:1px solid var(--line);
+border-radius:13px;background:linear-gradient(135deg,#1d2a21,#111713);
 }
-.picture {
-  height:105px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#202b24;
-  font-size:43px;
+.place-name{font-weight:bold;color:var(--gold2);font-size:14px}
+.place-type{color:var(--muted);font-size:11px;margin-top:5px}
+.place-distance{color:#83d5a1;font-size:12px;margin-top:7px}
+.place a{
+display:inline-block;margin-top:10px;padding:9px 12px;
+border-radius:8px;background:#d6b56f;color:#111;
+text-decoration:none;font-size:11px;font-weight:bold;
 }
-.info {padding:12px}
-.store {
-  color:var(--gold);
-  font-size:10px;
+#liste-favoris,#liste-courses{line-height:2;color:#e7d7ae}
+nav{
+position:fixed;bottom:0;left:0;width:100%;z-index:10;
+display:flex;justify-content:space-around;
+background:#101712;border-top:1px solid var(--line);
+padding:10px 2px;
 }
-.product {font-weight:bold;margin:9px 0}
-.price {
-  color:#65d99b;
-  font-size:21px;
-  font-weight:bold;
-}
-.old {
-  color:#92978f;
-  text-decoration:line-through;
-  font-size:12px;
-}
-.discount {
-  color:var(--gold);
-  font-size:12px;
-  margin-top:5px;
-}
-button {
-  background:var(--gold);
-  color:#111;
-  border:0;
-  border-radius:9px;
-  padding:11px;
-  font-weight:bold;
-  cursor:pointer;
-  margin-top:10px;
-}
-.card button {width:100%;font-size:11px}
-.section {
-  padding:20px;
-  margin:15px;
-  border:1px solid #4b402b;
-  border-radius:16px;
-  background:#111714;
-}
-.section h2 {margin:0 0 15px}
-.section input {
-  width:100%;
-  padding:13px;
-  margin:6px 0;
-  border-radius:9px;
-  border:1px solid #66522e;
-  background:#202822;
-  color:white;
-}
-.section button {width:100%}
-.link-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-.link-grid a {
-  padding:16px 8px;
-  text-align:center;
-  background:#18231d;
-  border:1px solid #66522e;
-  color:var(--gold);
-  text-decoration:none;
-  border-radius:12px;
-  font-size:13px;
-}
-.result {
-  padding:12px;
-  background:#202822;
-  border-radius:10px;
-  margin-top:12px;
-  line-height:1.8;
-}
-#liste-favoris,#liste-courses {
-  line-height:2;
-  color:#e7d7ae;
-}
-nav {
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  display:flex;
-  justify-content:space-around;
-  background:#111714;
-  border-top:1px solid #66522e;
-  padding:12px 2px;
-  z-index:10;
-}
-nav a {
-  text-decoration:none;
-  color:var(--gold);
-  font-size:10px;
-  text-align:center;
-}
-nav span {display:block;font-size:20px;margin-bottom:4px}
-footer {
-  text-align:center;
-  padding:25px;
-  color:#777;
-  font-size:11px;
-}
+nav a{text-decoration:none;color:var(--gold);font-size:9px;text-align:center}
+nav span{display:block;font-size:19px;margin-bottom:4px}
+footer{text-align:center;padding:25px;color:#777;font-size:11px}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">👑 KARMA SHOP</div>
-  <div class="subtitle">LUXURY SHOPPING EXPERIENCE</div>
-  <input class="search" id="search"
-  placeholder="🔎 Rechercher une bonne affaire..."
-  oninput="rechercher()">
+<div class="logo">👑 KARMA SHOP</div>
+<div class="subtitle">LUXURY PRESTIGE EXPERIENCE</div>
+<input class="search" id="search"
+placeholder="🔎 Rechercher une bonne affaire..."
+oninput="rechercher()">
 </header>
 
 <div class="hero">
-  <div class="tag">✦ COLLECTION EXCLUSIVE ✦</div>
-  <h2>Le shopping autrement.</h2>
-  <p>Découvrez les promotions, comparez les prix et faites des économies.</p>
+<div class="tag">✦ COLLECTION EXCLUSIVE ✦</div>
+<h1>Le shopping autrement.</h1>
+<p>Promotions, comparateur, bonnes adresses et découvertes autour de vous.</p>
+<small>✦ L'EXPÉRIENCE KARMA ✦</small>
 </div>
 
 <h2>Explorer les univers</h2>
 <div class="categories">
-  <a class="category" href="javascript:filtrer('courses')">🛒 Courses</a>
-  <a class="category" href="javascript:filtrer('multimedia')">📺 Multimédia</a>
-  <a class="category" href="javascript:filtrer('maison')">🏡 Maison</a>
-  <a class="category" href="javascript:filtrer('bricolage')">🔧 Bricolage</a>
-  <a class="category" href="javascript:filtrer('animaux')">🐶 Animaux</a>
-  <a class="category" href="javascript:filtrer('jardin')">🌳 Jardin</a>
+<a class="category" href="javascript:filtrer('courses')">🛒 Courses</a>
+<a class="category" href="javascript:filtrer('multimedia')">📺 Multimédia</a>
+<a class="category" href="javascript:filtrer('maison')">🏡 Maison</a>
+<a class="category" href="javascript:filtrer('bricolage')">🔧 Bricolage</a>
+<a class="category" href="javascript:filtrer('animaux')">🐶 Animaux</a>
+<a class="category" href="javascript:filtrer('jardin')">🌳 Jardin</a>
 </div>
 
 <h2 id="titre-produits">🔥 Sélection KARMA</h2>
 <div class="grid" id="products">
 
-  <div class="card" data-categorie="jardin">
-    <div class="picture">🌳</div>
-    <div class="info">
-      <div class="store">JARDIN</div>
-      <div class="product">Tondeuse à gazon</div>
-      <div class="price">129,99 €</div>
-      <button onclick="ajouterFavori('Tondeuse à gazon')">♡ Favoris</button>
-    </div>
-  </div>
+<div class="card" data-categorie="jardin">
+<div class="picture">🌳</div><div class="info">
+<div class="store">JARDIN</div><div class="product">Tondeuse à gazon</div>
+<div class="price">129,99 €</div>
+<button onclick="ajouterFavori('Tondeuse à gazon')">♡ Favoris</button>
+</div></div>
 
-  <div class="card" data-categorie="bricolage">
-    <div class="picture">🔧</div>
-    <div class="info">
-      <div class="store">BRICOLAGE</div>
-      <div class="product">Perceuse sans fil</div>
-      <div class="price">49,99 €</div>
-      <button onclick="ajouterFavori('Perceuse sans fil')">♡ Favoris</button>
-    </div>
-  </div>
+<div class="card" data-categorie="bricolage">
+<div class="picture">🔧</div><div class="info">
+<div class="store">BRICOLAGE</div><div class="product">Perceuse sans fil</div>
+<div class="price">49,99 €</div>
+<button onclick="ajouterFavori('Perceuse sans fil')">♡ Favoris</button>
+</div></div>
 
-  <div class="card" data-categorie="courses">
-    <div class="picture">🥫</div>
-    <div class="info">
-      <div class="store">ALIMENTAIRE</div>
-      <div class="product">Pack de conserves</div>
-      <div class="price">4,99 €</div>
-      <button onclick="ajouterFavori('Pack de conserves')">♡ Favoris</button>
-    </div>
-  </div>
+<div class="card" data-categorie="courses">
+<div class="picture">🥫</div><div class="info">
+<div class="store">ALIMENTAIRE</div><div class="product">Pack de conserves</div>
+<div class="price">4,99 €</div>
+<button onclick="ajouterFavori('Pack de conserves')">♡ Favoris</button>
+</div></div>
 
-  <div class="card" data-categorie="multimedia">
-    <div class="picture">📺</div>
-    <div class="info">
-      <div class="store">MULTIMÉDIA</div>
-      <div class="product">Téléviseur 4K</div>
-      <div class="price">399 €</div>
-      <div class="old">499 €</div>
-      <div class="discount">-20 %</div>
-      <button onclick="ajouterFavori('Téléviseur 4K')">♡ Favoris</button>
-    </div>
-  </div>
+<div class="card" data-categorie="multimedia">
+<div class="picture">📺</div><div class="info">
+<div class="store">MULTIMÉDIA</div><div class="product">Téléviseur 4K</div>
+<div class="price">399 €</div><div class="old">499 €</div>
+<div class="discount">-20 %</div>
+<button onclick="ajouterFavori('Téléviseur 4K')">♡ Favoris</button>
+</div></div>
 
-  <div class="card" data-categorie="maison">
-    <div class="picture">☕</div>
-    <div class="info">
-      <div class="store">MAISON</div>
-      <div class="product">Machine à café</div>
-      <div class="price">79 €</div>
-      <div class="old">99 €</div>
-      <div class="discount">-20 %</div>
-      <button onclick="ajouterFavori('Machine à café')">♡ Favoris</button>
-    </div>
-  </div>
+<div class="card" data-categorie="maison">
+<div class="picture">☕</div><div class="info">
+<div class="store">MAISON</div><div class="product">Machine à café</div>
+<div class="price">79 €</div><div class="old">99 €</div>
+<div class="discount">-20 %</div>
+<button onclick="ajouterFavori('Machine à café')">♡ Favoris</button>
+</div></div>
 
-  <div class="card" data-categorie="maison">
-    <div class="picture">🧹</div>
-    <div class="info">
-      <div class="store">MAISON</div>
-      <div class="product">Aspirateur</div>
-      <div class="price">129 €</div>
-      <div class="old">159 €</div>
-      <div class="discount">-19 %</div>
-      <button onclick="ajouterFavori('Aspirateur')">♡ Favoris</button>
-    </div>
-  </div>
+<div class="card" data-categorie="maison">
+<div class="picture">🧹</div><div class="info">
+<div class="store">MAISON</div><div class="product">Aspirateur</div>
+<div class="price">129 €</div><div class="old">159 €</div>
+<div class="discount">-19 %</div>
+<button onclick="ajouterFavori('Aspirateur')">♡ Favoris</button>
+</div></div>
 
-  <div class="card" data-categorie="animaux">
-    <div class="picture">🐶</div>
-    <div class="info">
-      <div class="store">ANIMAUX</div>
-      <div class="product">Accessoires chien</div>
-      <div class="price">15 €</div>
-      <div class="old">20 €</div>
-      <div class="discount">-25 %</div>
-      <button onclick="ajouterFavori('Accessoires chien')">♡ Favoris</button>
-    </div>
-  </div>
-
+<div class="card" data-categorie="animaux">
+<div class="picture">🐶</div><div class="info">
+<div class="store">ANIMAUX</div><div class="product">Accessoires chien</div>
+<div class="price">15 €</div><div class="old">20 €</div>
+<div class="discount">-25 %</div>
+<button onclick="ajouterFavori('Accessoires chien')">♡ Favoris</button>
+</div></div>
 </div>
 
 <section class="section" id="catalogues">
-  <h2>📖 Prospectus officiels</h2>
-  <p>Consultez les offres directement chez les enseignes.</p>
-  <div class="link-grid">
-    <a href="https://www.carrefour.fr/catalogue" target="_blank">🛒 Carrefour</a>
-    <a href="https://www.e.leclerc/catalogues" target="_blank">🛍️ Leclerc</a>
-    <a href="https://www.lidl.fr/c/catalogues/s10018741" target="_blank">🏪 Lidl</a>
-    <a href="https://www.auchan.fr/catalogue" target="_blank">🛒 Auchan</a>
-  </div>
+<h2>📖 Prospectus officiels</h2>
+<p>Consultez les offres directement chez les enseignes.</p>
+<div class="link-grid">
+<a href="https://www.carrefour.fr/catalogue" target="_blank">🛒 Carrefour</a>
+<a href="https://www.e.leclerc/catalogues" target="_blank">🛍️ Leclerc</a>
+<a href="https://www.lidl.fr/c/catalogues/s10018741" target="_blank">🏪 Lidl</a>
+<a href="https://www.auchan.fr/catalogue" target="_blank">🛒 Auchan</a>
+</div>
 </section>
 
 <section class="section" id="comparateur">
-  <h2>⚖️ Comparateur de prix</h2>
-  <input id="produit" placeholder="Nom du produit">
-  <input id="carrefour" type="number" min="0" step="0.01" placeholder="Prix Carrefour (€)">
-  <input id="leclerc" type="number" min="0" step="0.01" placeholder="Prix Leclerc (€)">
-  <input id="lidl" type="number" min="0" step="0.01" placeholder="Prix Lidl (€)">
-  <input id="auchan" type="number" min="0" step="0.01" placeholder="Prix Auchan (€)">
-  <button onclick="comparerPrix()">Comparer les prix</button>
-  <div class="result" id="resultatPrix">Entre les prix pour comparer.</div>
+<h2>⚖️ Comparateur de prix</h2>
+<input id="produit" placeholder="Nom du produit">
+<input id="carrefour" type="number" min="0" step="0.01" placeholder="Prix Carrefour (€)">
+<input id="leclerc" type="number" min="0" step="0.01" placeholder="Prix Leclerc (€)">
+<input id="lidl" type="number" min="0" step="0.01" placeholder="Prix Lidl (€)">
+<input id="auchan" type="number" min="0" step="0.01" placeholder="Prix Auchan (€)">
+<button onclick="comparerPrix()">Comparer les prix</button>
+<div class="result" id="resultatPrix">Entre les prix pour comparer.</div>
 </section>
 
 <section class="section" id="radar">
-  <h2>📡 Radar des bonnes affaires</h2>
-  <p>Repérez rapidement les réductions de notre sélection.</p>
-  <button onclick="voirRadar()">Lancer le radar</button>
-  <div class="result" id="resultatRadar">Prêt à rechercher les promotions enregistrées.</div>
+<h2>📡 Radar des bonnes affaires</h2>
+<p>Repérez les réductions de notre sélection.</p>
+<button onclick="voirRadar()">Lancer le radar</button>
+<div class="result" id="resultatRadar">Prêt à rechercher les promotions enregistrées.</div>
+</section>
+
+<section class="section" id="restauration">
+<h2>🍽️ Restauration à proximité</h2>
+<p>Découvrez les restaurants, cafés et fast-food autour de vous.</p>
+<button onclick="chercherLieux('restauration')">📍 Trouver autour de moi</button>
+<div class="location-status" id="statut-restauration">En attente de votre position GPS.</div>
+<div id="resultats-restauration"></div>
+</section>
+
+<section class="section" id="activites">
+<h2>🎬 Activités à proximité</h2>
+<p>Cinéma, bowling, musées, parcs et loisirs près de vous.</p>
+<button onclick="chercherLieux('activites')">📍 Découvrir les activités</button>
+<div class="location-status" id="statut-activites">En attente de votre position GPS.</div>
+<div id="resultats-activites"></div>
 </section>
 
 <section class="section" id="courses">
-  <h2>🛒 Ma liste de courses</h2>
-  <input id="nouvelArticle" placeholder="Ajouter un article...">
-  <button onclick="ajouterArticle()">Ajouter à ma liste</button>
-  <div id="liste-courses" class="result">Ta liste est vide.</div>
+<h2>🛒 Ma liste de courses</h2>
+<input id="nouvelArticle" placeholder="Ajouter un article...">
+<button onclick="ajouterArticle()">Ajouter à ma liste</button>
+<div id="liste-courses" class="result">Ta liste est vide.</div>
 </section>
 
 <section class="section" id="magasins">
-  <h2>📍 Trouver un magasin</h2>
-  <div class="link-grid">
-    <a href="https://www.google.com/maps/search/Carrefour+près+de+moi" target="_blank">Carrefour</a>
-    <a href="https://www.google.com/maps/search/Leclerc+près+de+moi" target="_blank">Leclerc</a>
-    <a href="https://www.google.com/maps/search/Lidl+près+de+moi" target="_blank">Lidl</a>
-    <a href="https://www.google.com/maps/search/Auchan+près+de+moi" target="_blank">Auchan</a>
-    <a href="https://www.google.com/maps/search/Action+près+de+moi" target="_blank">Action</a>
-  </div>
+<h2>📍 Trouver un magasin</h2>
+<div class="link-grid">
+<a href="https://www.google.com/maps/search/Carrefour+près+de+moi" target="_blank">Carrefour</a>
+<a href="https://www.google.com/maps/search/Leclerc+près+de+moi" target="_blank">Leclerc</a>
+<a href="https://www.google.com/maps/search/Lidl+près+de+moi" target="_blank">Lidl</a>
+<a href="https://www.google.com/maps/search/Auchan+près+de+moi" target="_blank">Auchan</a>
+<a href="https://www.google.com/maps/search/Action+près+de+moi" target="_blank">Action</a>
+</div>
 </section>
 
 <section class="section" id="favoris">
-  <h2>♡ Mes favoris</h2>
-  <div id="liste-favoris" class="result">Aucun favori pour le moment.</div>
+<h2>♡ Mes favoris</h2>
+<div id="liste-favoris" class="result">Aucun favori pour le moment.</div>
 </section>
 
-<footer>
-  KARMA SHOP © 2026<br>
-  LUXURY SHOPPING EXPERIENCE
-</footer>
+<footer>KARMA SHOP © 2026<br>LUXURY PRESTIGE EXPERIENCE</footer>
 
 <nav>
-  <a href="#"><span>🏠</span>Accueil</a>
-  <a href="#catalogues"><span>📖</span>Prospectus</a>
-  <a href="#comparateur"><span>⚖️</span>Comparer</a>
-  <a href="#magasins"><span>📍</span>Magasins</a>
-  <a href="#favoris"><span>♡</span>Favoris</a>
+<a href="#"><span>🏠</span>Accueil</a>
+<a href="#catalogues"><span>📖</span>Prospectus</a>
+<a href="#comparateur"><span>⚖️</span>Comparer</a>
+<a href="#restauration"><span>🍽️</span>Sorties</a>
+<a href="#favoris"><span>♡</span>Favoris</a>
 </nav>
 
 <script>
 const lire = cle => {
-  try { return JSON.parse(localStorage.getItem(cle) || "[]"); }
-  catch(e) { return []; }
+try{return JSON.parse(localStorage.getItem(cle)||"[]")}
+catch(e){return []}
 };
 
-function rechercher() {
-  const texte = document.getElementById("search").value.toLowerCase();
-  document.querySelectorAll("#products .card").forEach(card => {
-    card.style.display = card.innerText.toLowerCase().includes(texte) ? "" : "none";
-  });
+function rechercher(){
+const texte=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll("#products .card").forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(texte)?"":"none";
+});
 }
 
-function filtrer(categorie) {
-  document.querySelectorAll("#products .card").forEach(card => {
-    card.style.display = card.dataset.categorie === categorie ? "" : "none";
-  });
-  document.getElementById("titre-produits").textContent = "✦ " + categorie.toUpperCase();
-  document.getElementById("products").scrollIntoView({behavior:"smooth"});
-  document.getElementById("search").value = "";
+function filtrer(categorie){
+document.querySelectorAll("#products .card").forEach(card=>{
+card.style.display=card.dataset.categorie===categorie?"":"none";
+});
+document.getElementById("titre-produits").textContent="✦ "+categorie.toUpperCase();
+document.getElementById("products").scrollIntoView({behavior:"smooth"});
+document.getElementById("search").value="";
 }
 
-function ajouterFavori(nom) {
-  let favoris = lire("karmaFavoris");
-  if (!favoris.includes(nom)) favoris.push(nom);
-  localStorage.setItem("karmaFavoris", JSON.stringify(favoris));
-  afficherFavoris();
+function ajouterFavori(nom){
+let favoris=lire("karmaFavoris");
+if(!favoris.includes(nom))favoris.push(nom);
+localStorage.setItem("karmaFavoris",JSON.stringify(favoris));
+afficherFavoris();
 }
 
-function afficherFavoris() {
-  const favoris = lire("karmaFavoris");
-  document.getElementById("liste-favoris").innerHTML = favoris.length
-    ? favoris.map(n => "💚 " + echapper(n)).join("<br>")
-    : "Aucun favori pour le moment.";
+function afficherFavoris(){
+const favoris=lire("karmaFavoris");
+document.getElementById("liste-favoris").innerHTML=favoris.length
+?favoris.map(n=>"💚 "+echapper(n)).join("<br>")
+:"Aucun favori pour le moment.";
 }
 
-function comparerPrix() {
-  const noms = ["Carrefour","Leclerc","Lidl","Auchan"];
-  const ids = ["carrefour","leclerc","lidl","auchan"];
-  const valeurs = ids.map((id,i) => ({
-    nom:noms[i],
-    prix:parseFloat(document.getElementById(id).value)
-  })).filter(x => Number.isFinite(x.prix) && x.prix > 0);
+function comparerPrix(){
+const noms=["Carrefour","Leclerc","Lidl","Auchan"];
+const ids=["carrefour","leclerc","lidl","auchan"];
+const valeurs=ids.map((id,i)=>({
+nom:noms[i],prix:parseFloat(document.getElementById(id).value)
+})).filter(x=>Number.isFinite(x.prix)&&x.prix>0);
 
-  if (!valeurs.length) {
-    document.getElementById("resultatPrix").textContent = "Entre au moins un prix valide.";
-    return;
-  }
-  valeurs.sort((a,b) => a.prix-b.prix);
-  const ecart = valeurs[valeurs.length-1].prix-valeurs[0].prix;
-  document.getElementById("resultatPrix").innerHTML =
-    "<strong>🏆 Meilleur prix : "+valeurs[0].nom+" — "+valeurs[0].prix.toFixed(2)+" €</strong><br>"+
-    valeurs.map(x=>x.nom+" : "+x.prix.toFixed(2)+" €").join("<br>")+
-    "<br>Écart maximal : "+ecart.toFixed(2)+" €";
+if(!valeurs.length){
+document.getElementById("resultatPrix").textContent="Entre au moins un prix valide.";
+return;
+}
+valeurs.sort((a,b)=>a.prix-b.prix);
+const ecart=valeurs[valeurs.length-1].prix-valeurs[0].prix;
+document.getElementById("resultatPrix").innerHTML=
+"<strong>🏆 Meilleur prix : "+valeurs[0].nom+" — "+valeurs[0].prix.toFixed(2)+" €</strong><br>"+
+valeurs.map(x=>x.nom+" : "+x.prix.toFixed(2)+" €").join("<br>")+
+"<br>Écart maximal : "+ecart.toFixed(2)+" €";
 }
 
-function voirRadar() {
-  const cartes = [...document.querySelectorAll("#products .card")];
-  const offres = cartes.filter(c => c.querySelector(".discount"));
-  document.getElementById("resultatRadar").innerHTML = offres.length
-    ? "✦ Promotions de la sélection :<br>"+offres.map(c=> "• "+echapper(c.querySelector(".product").textContent)+" — "+echapper(c.querySelector(".discount").textContent)).join("<br>")
-    : "Aucune réduction indiquée dans la sélection.";
+function voirRadar(){
+const offres=[...document.querySelectorAll("#products .card")].filter(c=>c.querySelector(".discount"));
+document.getElementById("resultatRadar").innerHTML=offres.length
+?"✦ Promotions de la sélection :<br>"+offres.map(c=>"• "+echapper(c.querySelector(".product").textContent)+" — "+echapper(c.querySelector(".discount").textContent)).join("<br>")
+:"Aucune réduction indiquée dans la sélection.";
 }
 
-function ajouterArticle() {
-  const champ = document.getElementById("nouvelArticle");
-  const article = champ.value.trim();
-  if (!article) return;
-  const liste = lire("karmaCourses");
-  liste.push(article);
-  localStorage.setItem("karmaCourses",JSON.stringify(liste));
-  champ.value = "";
-  afficherCourses();
+function ajouterArticle(){
+const champ=document.getElementById("nouvelArticle");
+const article=champ.value.trim();
+if(!article)return;
+const liste=lire("karmaCourses");
+liste.push(article);
+localStorage.setItem("karmaCourses",JSON.stringify(liste));
+champ.value="";
+afficherCourses();
 }
 
-function afficherCourses() {
-  const liste = lire("karmaCourses");
-  document.getElementById("liste-courses").innerHTML = liste.length
-    ? liste.map((n,i)=>'<div>☐ '+echapper(n)+' <button onclick="supprimerArticle('+i+')">✕</button></div>').join("")
-    : "Ta liste est vide.";
+function afficherCourses(){
+const liste=lire("karmaCourses");
+document.getElementById("liste-courses").innerHTML=liste.length
+?liste.map((n,i)=>'<div>☐ '+echapper(n)+' <button onclick="supprimerArticle('+i+')">✕</button></div>').join("")
+:"Ta liste est vide.";
 }
 
-function supprimerArticle(i) {
-  const liste = lire("karmaCourses");
-  liste.splice(i,1);
-  localStorage.setItem("karmaCourses",JSON.stringify(liste));
-  afficherCourses();
+function supprimerArticle(i){
+const liste=lire("karmaCourses");
+liste.splice(i,1);
+localStorage.setItem("karmaCourses",JSON.stringify(liste));
+afficherCourses();
 }
 
-function echapper(texte) {
-  return String(texte).replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
+function echapper(texte){
+return String(texte).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+function distanceKm(lat1,lon1,lat2,lon2){
+const R=6371;
+const rad=x=>x*Math.PI/180;
+const dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
+const a=Math.sin(dLat/2)**2+
+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
+return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+async function chercherLieux(type){
+const statut=document.getElementById("statut-"+type);
+const resultat=document.getElementById("resultats-"+type);
+statut.textContent="Recherche de votre position...";
+resultat.innerHTML="";
+
+if(!navigator.geolocation){
+statut.textContent="La géolocalisation n'est pas disponible sur cet appareil.";
+return;
+}
+
+navigator.geolocation.getCurrentPosition(async position=>{
+const lat=position.coords.latitude;
+const lon=position.coords.longitude;
+statut.textContent="Position trouvée. Recherche des lieux à proximité...";
+
+let filtre;
+if(type==="restauration"){
+filtre=`
+node["amenity"~"restaurant|fast_food|cafe|food_court"](around:5000,${lat},${lon});
+way["amenity"~"restaurant|fast_food|cafe|food_court"](around:5000,${lat},${lon});
+relation["amenity"~"restaurant|fast_food|cafe|food_court"](around:5000,${lat},${lon});
+`;
+}else{
+filtre=`
+node["amenity"~"cinema|arts_centre|museum|theatre|bowling_alley"](around:10000,${lat},${lon});
+node["leisure"~"park|sports_centre|water_park|miniature_golf|escape_game"](around:10000,${lat},${lon});
+way["amenity"~"cinema|arts_centre|museum|theatre|bowling_alley"](around:10000,${lat},${lon});
+way["leisure"~"park|sports_centre|water_park|miniature_golf|escape_game"](around:10000,${lat},${lon});
+`;
+}
+
+const requete=`[out:json][timeout:25];(${filtre});out center tags;`;
+const endpoints=[
+"https://overpass-api.de/api/interpreter",
+"https://overpass.kumi.systems/api/interpreter"
+];
+
+let data=null;
+for(const endpoint of endpoints){
+try{
+const response=await fetch(endpoint,{
+method:"POST",
+body:"data="+encodeURIComponent(requete)
+});
+if(!response.ok)continue;
+data=await response.json();
+break;
+}catch(e){}
+}
+
+if(!data){
+statut.textContent="Recherche momentanément indisponible. Réessaie dans quelques instants.";
+return;
+}
+
+const lieux=(data.elements||[]).map(el=>{
+const tags=el.tags||{};
+const pLat=el.lat??el.center?.lat;
+const pLon=el.lon??el.center?.lon;
+if(pLat==null||pLon==null)return null;
+return{
+nom:tags.name||tags.brand||"Lieu sans nom",
+type:tags.amenity||tags.leisure||"Lieu",
+lat:pLat,lon:pLon,
+distance:distanceKm(lat,lon,pLat,pLon)
+};
+}).filter(Boolean).sort((a,b)=>a.distance-b.distance);
+
+const uniques=lieux.filter((lieu,index,arr)=>
+arr.findIndex(x=>x.nom===lieu.nom&&x.lat===lieu.lat)===index
+).slice(0,25);
+
+if(!uniques.length){
+statut.textContent="Aucun lieu trouvé dans la zone recherchée.";
+return;
+}
+
+statut.textContent=uniques.length+" lieux trouvés autour de vous.";
+resultat.innerHTML=uniques.map(lieu=>{
+const url="https://www.google.com/maps/dir/?api=1&destination="+lieu.lat+","+lieu.lon;
+return `<div class="place">
+<div class="place-name">${echapper(lieu.nom)}</div>
+<div class="place-type">${echapper(lieu.type.replaceAll("_"," "))}</div>
+<div class="place-distance">📍 ${lieu.distance.toFixed(1)} km</div>
+<a href="${url}" target="_blank" rel="noopener">Voir l'itinéraire ↗</a>
+</div>`;
+}).join("");
+
+},error=>{
+statut.textContent=error.code===1
+?"Localisation refusée. Autorise Safari à accéder à ta position."
+:"Impossible de récupérer ta position. Réessaie.";
+},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
 }
 
 afficherFavoris();
 afficherCourses();
 </script>
-
 </body>
 </html>
+
 
