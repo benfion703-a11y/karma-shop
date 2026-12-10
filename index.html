@@ -409,6 +409,24 @@ return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 
 
 async function chercherLieux(type){
+    if(type==="loisirs"){
+const recherche=document.getElementById("recherche-loisirs").value.trim().toLowerCase();
+
+if(recherche.includes("bowl") || recherche.includes("b29") || recherche.includes("laser")){
+const resultat=document.getElementById("resultats-loisirs");
+
+resultat.innerHTML=`
+<div class="lieu-card">
+<h3>🎳 B29 Bowling – Laser Game</h3>
+<p>1 rue des Festivités, 31790 Saint-Jory</p>
+<a href="https://www.b29toulouse.fr/" target="_blank">Voir le B29</a>
+<br>
+<a href="https://maps.apple.com/?daddr=1+rue+des+Festivités,+31790+Saint-Jory" target="_blank">Itinéraire Apple Plans</a>
+<br>
+<a href="https://waze.com/ul?q=1+rue+des+Festivités,+31790+Saint-Jory&navigate=yes" target="_blank">Itinéraire Waze</a>
+</div>`;
+}
+}
 const statut=document.getElementById("statut-"+type);
 const resultat=document.getElementById("resultats-"+type);
 
