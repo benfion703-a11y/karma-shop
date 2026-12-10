@@ -418,6 +418,7 @@ way["tourism"~"museum|zoo|theme_park|attraction"](around:20000,${lat},${lon});
 const requete=`[out:json][timeout:30];(${filtre});out center tags;`;
 
 const endpoints=[
+"https://ovp.dresel.systems/api/interpreter",
 "https://overpass.kumi.systems/api/interpreter",
 "https://overpass-api.de/api/interpreter",
 "https://overpass.private.coffee/api/interpreter"
