@@ -527,6 +527,8 @@ return `
 <div class="place-type">${echapper(lieu.type.replaceAll("_"," "))}</div>
 <div class="place-distance">📍 ${lieu.distance.toFixed(1)} km</div>
 <div class="place-type">🏠 ${echapper(lieu.adresse)}</div>
+<div class="place-type">🕒 ${echapper(lieu.horaires)}</div>
+<div class="place-type">☎️ ${echapper(lieu.telephone)}</div>
 <a href="${plans}" target="_blank" rel="noopener"> Plans</a>
 <a href="${waze}" target="_blank" rel="noopener">Waze ↗</a>
 </div>
