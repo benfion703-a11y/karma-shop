@@ -466,27 +466,16 @@ statut.textContent="Position trouvée. Recherche des établissements...";
 const filtre=type==="restauration" ? `
 node["amenity"~"restaurant|fast_food|cafe|food_court"](around:10000,${lat},${lon});
 way["amenity"~"restaurant|fast_food|cafe|food_court"](around:10000,${lat},${lon});
-` : type==="escape" ? `
-node["leisure"="escape_game"](around:${rayon},${lat},${lon});
-way["leisure"="escape_game"](around:${rayon},${lat},${lon});
-node["name"~"escape game|escape room|escape",i](around:${rayon},${lat},${lon});
-way["name"~"escape game|escape room|escape",i](around:${rayon},${lat},${lon});
 ` : type==="cinema" ? `
 node["amenity"="cinema"](around:${rayon},${lat},${lon});
 way["amenity"="cinema"](around:${rayon},${lat},${lon});
 node["leisure"="bowling_alley"](around:${rayon},${lat},${lon});
 way["leisure"="bowling_alley"](around:${rayon},${lat},${lon});
-node["name"~"B29|bowling|laser game|laser tag|escape game|escape room",i](around:${rayon},${lat},${lon});
-way["name"~"B29|bowling|laser game|laser tag|escape game|escape room",i](around:${rayon},${lat},${lon});
-node["amenity"~"theatre|arts_centre"](around:${rayon},${lat},${lon});
-way["amenity"~"theatre|arts_centre"](around:${rayon},${lat},${lon});
 ` : `
 node["leisure"~"park|water_park|golf_course"](around:${rayon},${lat},${lon});
 way["leisure"~"park|water_park|golf_course"](around:${rayon},${lat},${lon});
 node["tourism"~"museum|zoo|theme_park|attraction"](around:${rayon},${lat},${lon});
 way["tourism"~"museum|zoo|theme_park|attraction"](around:${rayon},${lat},${lon});
-node["amenity"="museum"](around:${rayon},${lat},${lon});
-way["amenity"="museum"](around:${rayon},${lat},${lon});
 `;
 
 
