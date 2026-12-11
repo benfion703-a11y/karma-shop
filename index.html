@@ -3,743 +3,413 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080a09">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b13">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="TELECOMMANDE">
-<title>TÉLÉCOMMANDE UNIVERSELLE</title>
+<meta name="apple-mobile-web-app-title" content="UNIVERSAL CONTROL">
+<title>UNIVERSAL CONTROL</title>
 
 <style>
 :root{
---black:#080a09;--panel:#141b16;--gold:#d6b56f;
---gold2:#f1dfae;--green:#087b50;--text:#f7f2e8;
---muted:#a6aaa3;--line:#66552f;
+--bg:#070b13;
+--panel:#111b2b;
+--blue:#35baff;
+--gold:#d6b56f;
+--white:#f4f7ff;
+--muted:#91a2b9;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
-margin:0;padding-bottom:90px;color:var(--text);
-background:radial-gradient(ellipse at top,#1b3023,#080a09 55%);
+margin:0;
+padding:20px 15px 35px;
+background:radial-gradient(ellipse at top,#142c49,#070b13 65%);
+color:var(--white);
 font-family:Arial,sans-serif;
+min-height:100vh;
 }
-header{
-padding:27px 20px;
-background:linear-gradient(140deg,#203629,#090d0a);
-border-bottom:1px solid var(--line);
-}
+header{text-align:center;padding:22px 5px}
+.crown{font-size:35px;color:var(--gold)}
 .logo{
-font-size:28px;font-weight:900;letter-spacing:3px;
-color:var(--gold);text-shadow:0 0 18px #d6b56f55;
+font-size:25px;
+font-weight:900;
+letter-spacing:3px;
+color:var(--gold);
+text-shadow:0 0 18px #d6b56f66;
 }
-.subtitle{font-size:9px;letter-spacing:4px;color:var(--muted);margin-top:8px}
-.search,.section input{
-width:100%;padding:14px;margin-top:15px;
-border:1px solid var(--line);border-radius:12px;
-background:#151d17;color:white;font-size:14px;
+.subtitle{
+font-size:9px;
+letter-spacing:4px;
+color:var(--muted);
+margin-top:9px;
 }
-.hero{
-margin:18px;padding:25px;border:1px solid #927444;
-border-radius:20px;
-background:linear-gradient(130deg,#19432f,#111813);
-box-shadow:0 12px 30px #0008;
+.status{
+display:inline-block;
+margin-top:17px;
+padding:8px 13px;
+border:1px solid #35baff55;
+border-radius:30px;
+color:#75d5ff;
+font-size:10px;
+letter-spacing:1px;
 }
-.tag{color:var(--gold2);font-size:10px;letter-spacing:3px}
-.hero h1{font:normal 29px Georgia,serif;color:var(--gold2);margin:17px 0 8px}
-.hero p{color:#c5d2c9;font-size:13px;line-height:1.6}
-h2{font:normal 21px Georgia,serif;color:var(--gold);margin:26px 20px 15px}
-.categories{display:flex;gap:9px;overflow-x:auto;padding:0 18px 8px}
-.category{
-flex-shrink:0;padding:12px 14px;border:1px solid var(--line);
-border-radius:12px;background:#19251d;color:var(--gold2);
-text-decoration:none;font-size:12px;
+h2{
+font-size:17px;
+letter-spacing:1px;
+color:var(--gold);
+margin:24px 0 14px;
 }
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
-.card{
-overflow:hidden;border:1px solid var(--line);border-radius:16px;
-background:linear-gradient(145deg,#1b261e,#101511);
+.devices{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
 }
-.picture{
-height:105px;display:flex;align-items:center;justify-content:center;
-background:linear-gradient(145deg,#293b2d,#111813);font-size:42px;
+.device{
+min-height:135px;
+padding:18px 10px;
+border:1px solid #34516e;
+border-radius:18px;
+background:linear-gradient(145deg,#17283d,#0d1522);
+color:white;
+text-align:center;
+cursor:pointer;
+box-shadow:0 8px 22px #0006;
 }
-.info{padding:12px}
-.store{color:var(--gold);font-size:10px}
-.product{font-weight:bold;margin:9px 0;font-size:13px}
-.price{color:#72d69b;font-size:21px;font-weight:bold}
-.old{text-decoration:line-through;color:#92978f;font-size:12px}
-.discount{color:var(--gold);font-size:12px;margin-top:5px}
-button{
-background:linear-gradient(135deg,#f1dfae,#bd9146);
-color:#17130b;border:0;border-radius:10px;
-padding:12px;font-weight:bold;cursor:pointer;margin-top:10px;
+.device:active{transform:scale(.97)}
+.device .ico{
+font-size:35px;
+margin-bottom:12px;
 }
-.card button{width:100%;font-size:11px}
-.section{
-padding:19px;margin:16px 15px;border:1px solid var(--line);
-border-radius:18px;background:linear-gradient(145deg,#172019,#0e130f);
-box-shadow:0 8px 24px #0005;
+.device strong{
+display:block;
+font-size:12px;
+letter-spacing:1px;
+color:var(--gold);
 }
-.section h2{margin:0 0 12px}
-.section p{color:var(--muted);font-size:13px;line-height:1.5}
-.section input{margin:6px 0}
-.section button{width:100%}
-.link-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.link-grid a{
-padding:15px 8px;text-align:center;background:#1b2920;
-border:1px solid var(--line);color:var(--gold2);
-text-decoration:none;border-radius:12px;font-size:12px;
+.device small{
+display:block;
+margin-top:7px;
+color:var(--muted);
+font-size:10px;
 }
-.result{
-padding:13px;background:#202822;border-radius:11px;
-margin-top:12px;line-height:1.7;font-size:13px;
+#remote{
+display:none;
 }
-.location-status{color:var(--gold2);font-size:12px;margin-top:10px}
-.place{
-padding:13px;margin-top:10px;border:1px solid var(--line);
-border-radius:13px;background:linear-gradient(135deg,#1d2a21,#111713);
+.panel{
+margin-top:20px;
+padding:20px 15px;
+border:1px solid #34516e;
+border-radius:25px;
+background:linear-gradient(145deg,#14243a,#0b1220);
+box-shadow:0 15px 35px #0008;
 }
-.place-name{font-weight:bold;color:var(--gold2);font-size:14px}
-.place-type{color:var(--muted);font-size:11px;margin-top:5px}
-.place-distance{color:#83d5a1;font-size:12px;margin-top:7px}
-.place a{
-display:inline-block;margin-top:10px;padding:9px 12px;
-border-radius:8px;background:#d6b56f;color:#111;
-text-decoration:none;font-size:11px;font-weight:bold;
+.back{
+background:transparent;
+border:1px solid #536b86;
+color:#dceaff;
+padding:10px 15px;
+border-radius:10px;
 }
-#liste-favoris,#liste-courses{line-height:2;color:#e7d7ae}
-nav{
-position:fixed;bottom:0;left:0;width:100%;z-index:10;
-display:flex;justify-content:space-around;
-background:#101712;border-top:1px solid var(--line);
-padding:10px 2px;
+.remote-title{
+text-align:center;
+margin:18px 0;
 }
-nav a{text-decoration:none;color:var(--gold);font-size:9px;text-align:center}
-nav span{display:block;font-size:19px;margin-bottom:4px}
-footer{text-align:center;padding:25px;color:#777;font-size:11px}
+.remote-title .ico{font-size:42px}
+.remote-title h2{
+margin:8px 0;
+font-size:19px;
+}
+.remote-title p{
+color:var(--muted);
+font-size:11px;
+}
+.screen{
+margin:18px auto;
+max-width:260px;
+padding:15px;
+border:1px solid #35baff66;
+border-radius:15px;
+background:#071321;
+text-align:center;
+color:#75d5ff;
+font-size:11px;
+letter-spacing:2px;
+}
+.power{
+width:65px;
+height:65px;
+border-radius:50%;
+background:linear-gradient(145deg,#ff7777,#a92736);
+color:white;
+font-size:25px;
+border:2px solid #ffaaaa;
+display:block;
+margin:15px auto;
+}
+.controls{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+max-width:300px;
+margin:18px auto;
+}
+.ctrl{
+min-height:52px;
+border:1px solid #42617f;
+border-radius:13px;
+background:linear-gradient(145deg,#203852,#111d2d);
+color:white;
+font-size:19px;
+}
+.ctrl small{
+display:block;
+font-size:9px;
+margin-top:4px;
+}
+.ctrl:active{background:#24628a}
+.round{
+width:180px;
+height:180px;
+margin:20px auto;
+border-radius:50%;
+border:2px solid #4aa9dc;
+background:radial-gradient(circle,#233e59,#101a2a);
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+grid-template-rows:1fr 1fr 1fr;
+align-items:center;
+justify-items:center;
+}
+.round button{
+border:0;
+background:transparent;
+color:white;
+font-size:23px;
+}
+.round .ok{
+width:60px;
+height:60px;
+border:1px solid var(--gold);
+border-radius:50%;
+background:#26374b;
+color:var(--gold);
+font-size:14px;
+font-weight:bold;
+}
+.actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:15px;
+}
+.actions button{
+padding:13px 5px;
+border:1px solid #42617f;
+border-radius:12px;
+background:#172b40;
+color:white;
+font-size:11px;
+}
+.notice{
+margin-top:20px;
+padding:12px;
+border-radius:12px;
+background:#17283a;
+color:#a8bed3;
+font-size:11px;
+line-height:1.5;
+text-align:center;
+}
+footer{
+text-align:center;
+color:#62748b;
+font-size:9px;
+letter-spacing:2px;
+padding:30px 0 10px;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">👑 KARMA SHOP</div>
-<div class="subtitle">LUXURY PRESTIGE EXPERIENCE</div>
-<input class="search" id="search"
-placeholder="🔎 Rechercher une bonne affaire..."
-oninput="rechercher()">
+<div class="crown">♛</div>
+<div class="logo">UNIVERSAL CONTROL</div>
+<div class="subtitle">SMART HOME COMMAND CENTER</div>
+<div class="status">● INTERFACE DE COMMANDE</div>
 </header>
 
-<div class="hero">
-<div class="tag">✦ COLLECTION EXCLUSIVE ✦</div>
-<h1>Le shopping autrement.</h1>
-<p>Promotions, comparateur, bonnes adresses et découvertes autour de vous.</p>
-<small>✦ L'EXPÉRIENCE KARMA ✦</small>
-</div>
+<main id="home">
+<h2>MES APPAREILS</h2>
 
-<h2>Explorer les univers</h2>
-<div class="categories">
-<a class="category" href="javascript:filtrer('courses')">🛒 Courses</a>
-<a class="category" href="javascript:filtrer('multimedia')">📺 Multimédia</a>
-<a class="category" href="javascript:filtrer('maison')">🏡 Maison</a>
-<a class="category" href="javascript:filtrer('bricolage')">🔧 Bricolage</a>
-<a class="category" href="javascript:filtrer('animaux')">🐶 Animaux</a>
-<a class="category" href="javascript:filtrer('jardin')">🌳 Jardin</a>
-</div>
-
-<h2 id="titre-produits">🔥 Sélection KARMA</h2>
-<div class="grid" id="products">
-
-<div class="card" data-categorie="jardin">
-<div class="picture">🌳</div><div class="info">
-<div class="store">JARDIN</div><div class="product">Tondeuse à gazon</div>
-<div class="price">129,99 €</div>
-<button onclick="ajouterFavori('Tondeuse à gazon')">♡ Favoris</button>
-</div></div>
-
-<div class="card" data-categorie="bricolage">
-<div class="picture">🔧</div><div class="info">
-<div class="store">BRICOLAGE</div><div class="product">Perceuse sans fil</div>
-<div class="price">49,99 €</div>
-<button onclick="ajouterFavori('Perceuse sans fil')">♡ Favoris</button>
-</div></div>
-
-<div class="card" data-categorie="courses">
-<div class="picture">🥫</div><div class="info">
-<div class="store">ALIMENTAIRE</div><div class="product">Pack de conserves</div>
-<div class="price">4,99 €</div>
-<button onclick="ajouterFavori('Pack de conserves')">♡ Favoris</button>
-</div></div>
-
-<div class="card" data-categorie="multimedia">
-<div class="picture">📺</div><div class="info">
-<div class="store">MULTIMÉDIA</div><div class="product">Téléviseur 4K</div>
-<div class="price">399 €</div><div class="old">499 €</div>
-<div class="discount">-20 %</div>
-<button onclick="ajouterFavori('Téléviseur 4K')">♡ Favoris</button>
-</div></div>
-
-<div class="card" data-categorie="maison">
-<div class="picture">☕</div><div class="info">
-<div class="store">MAISON</div><div class="product">Machine à café</div>
-<div class="price">79 €</div><div class="old">99 €</div>
-<div class="discount">-20 %</div>
-<button onclick="ajouterFavori('Machine à café')">♡ Favoris</button>
-</div></div>
-
-<div class="card" data-categorie="maison">
-<div class="picture">🧹</div><div class="info">
-<div class="store">MAISON</div><div class="product">Aspirateur</div>
-<div class="price">129 €</div><div class="old">159 €</div>
-<div class="discount">-19 %</div>
-<button onclick="ajouterFavori('Aspirateur')">♡ Favoris</button>
-</div></div>
-
-<div class="card" data-categorie="animaux">
-<div class="picture">🐶</div><div class="info">
-<div class="store">ANIMAUX</div><div class="product">Accessoires chien</div>
-<div class="price">15 €</div><div class="old">20 €</div>
-<div class="discount">-25 %</div>
-<button onclick="ajouterFavori('Accessoires chien')">♡ Favoris</button>
-</div></div>
-</div>
-
-
-
-
-<section class="section" id="radar">
-<h2>📡 Radar des bonnes affaires</h2>
-<p>Repère les magasins et leurs promotions autour de toi.</p>
-
-<label>Rayon : <span id="valeur-radar">20</span> km</label>
-
-<input type="range" id="rayon-radar"
-min="1" max="100" value="20"
-oninput="document.getElementById('valeur-radar').textContent=this.value">
-
-<button onclick="chercherMagasinsRadar()">
-📍 Lancer le radar
+<div class="devices">
+<button class="device" onclick="ouvrir('tv')">
+<div class="ico">📺</div>
+<strong>TV SAMSUNG</strong>
+<small>Neo QLED 65"</small>
 </button>
 
-<div class="location-status" id="statut-radar">
-En attente de votre position GPS.
+<button class="device" onclick="ouvrir('onkyo')">
+<div class="ico">🔊</div>
+<strong>AMPLI ONKYO</strong>
+<small>Home Cinema</small>
+</button>
+
+<button class="device" onclick="ouvrir('freebox')">
+<div class="ico">📡</div>
+<strong>FREEBOX POP</strong>
+<small>TV & Multimédia</small>
+</button>
+
+<button class="device" onclick="ouvrir('hue')">
+<div class="ico">💡</div>
+<strong>PHILIPS HUE</strong>
+<small>Éclairage connecté</small>
+</button>
 </div>
 
-<div id="resultatRadar"></div>
-</section>
-
-<section class="section" id="restauration">
-<h2>🍽️ Restauration à proximité</h2>
-<p>Découvrez les restaurants, cafés et fast-food autour de vous.</p>
-<button onclick="chercherLieux('restauration')">📍 Trouver autour de moi</button>
-<div class="location-status" id="statut-restauration">En attente de votre position GPS.</div>
-<div id="resultats-restauration"></div>
-</section>
-
-<section class="section" id="activites">
-
-<section class="section">
-<h2>🎬 Cinéma & Bowling</h2>
-<p>Cinémas, bowling et salles de jeux près de vous.</p>
-<input id="recherche-cinema" placeholder="🔎 Rechercher un lieu...">
-<label>Rayon : <span id="valeur-cinema">20</span> km</label>
-<input type="range" id="rayon-cinema" min="1" max="100" value="20"
-oninput="document.getElementById('valeur-cinema').textContent=this.value">
-<button onclick="chercherLieux('cinema')">📍 Découvrir</button>
-<div class="location-status" id="statut-cinema">En attente de votre position GPS.</div>
-<div id="resultats-cinema"></div>
-</section>
-
-<section class="section">
-<h2>🏟️ Sports & Gymnases</h2>
-<p>Gymnases, stades, terrains et salles multisports.</p>
-<input id="recherche-sports" placeholder="🔎 Rechercher un lieu...">
-<label>Rayon : <span id="valeur-sports">20</span> km</label>
-<input type="range" id="rayon-sports" min="1" max="100" value="20"
-oninput="document.getElementById('valeur-sports').textContent=this.value">
-<button onclick="chercherLieux('sports')">📍 Découvrir</button>
-<div class="location-status" id="statut-sports">En attente de votre position GPS.</div>
-<div id="resultats-sports"></div>
-</section>
-
-<section class="section">
-<h2>🎯 Loisirs & Activités</h2>
-<p>Musées, parcs, escape games et autres sorties.</p>
-<input id="recherche-loisirs" placeholder="🔎 Rechercher un lieu...">
-<label>Rayon : <span id="valeur-loisirs">20</span> km</label>
-<input type="range" id="rayon-loisirs" min="1" max="100" value="20"
-oninput="document.getElementById('valeur-loisirs').textContent=this.value">
-<button onclick="chercherLieux('loisirs')">📍 Découvrir</button>
-<div class="location-status" id="statut-loisirs">En attente de votre position GPS.</div>
-<div id="resultats-loisirs"></div>
-</section>
-
-<section class="section">
-<h2>🔐 Escape Game</h2>
-<p>Découvrez les Escape Games autour de vous.</p>
-
-<label>Rayon : <span id="valeur-escape">20</span> km</label>
-<input type="range" id="rayon-escape" min="1" max="100" value="20"
-oninput="document.getElementById('valeur-escape').textContent=this.value">
-
-<button onclick="chercherLieux('escape')">🔐 Trouver un Escape Game</button>
-
-<div class="location-status" id="statut-escape">
-En attente de votre position GPS.
+<div class="notice">
+Sélectionne un appareil pour ouvrir sa télécommande.
+Les connexions réelles seront configurées ensuite.
 </div>
-<div id="resultats-escape"></div>
-</section>
+</main>
 
+<section id="remote">
+<div class="panel">
+<button class="back" onclick="accueil()">← RETOUR</button>
 
+<div class="remote-title">
+<div class="ico" id="deviceIcon">📺</div>
+<h2 id="deviceName">TV SAMSUNG</h2>
+<p id="deviceDescription">TÉLÉCOMMANDE</p>
+</div>
 
+<div class="screen" id="screenMessage">
+UNIVERSAL CONTROL
+</div>
 
-<section class="section" id="courses">
-<h2>🛒 Ma liste de courses</h2>
-<input id="nouvelArticle" placeholder="Ajouter un article...">
-<button onclick="ajouterArticle()">Ajouter à ma liste</button>
-<div id="liste-courses" class="result">Ta liste est vide.</div>
-</section>
+<button class="power" onclick="action('Marche / arrêt')">⏻</button>
 
-<section class="section" id="magasins">
-<h2>📍 Trouver un magasin</h2>
-<div class="link-grid">
-<a href="https://www.google.com/maps/search/Carrefour+près+de+moi" target="_blank">Carrefour</a>
-<a href="https://www.google.com/maps/search/Leclerc+près+de+moi" target="_blank">Leclerc</a>
-<a href="https://www.google.com/maps/search/Lidl+près+de+moi" target="_blank">Lidl</a>
-<a href="https://www.google.com/maps/search/Auchan+près+de+moi" target="_blank">Auchan</a>
-<a href="https://www.google.com/maps/search/Action+près+de+moi" target="_blank">Action</a>
+<div class="controls" id="controls"></div>
+
+<div class="round">
+<button onclick="action('Haut')">▲</button>
+<span></span>
+<button onclick="action('Retour')">↩</button>
+<button onclick="action('Gauche')">◀</button>
+<button class="ok" onclick="action('OK')">OK</button>
+<button onclick="action('Droite')">▶</button>
+<span></span>
+<button onclick="action('Bas')">▼</button>
+<span></span>
+</div>
+
+<div class="actions" id="extraActions"></div>
+
+<div class="notice" id="notice">
+Commandes visuelles uniquement : connexion de l'appareil à configurer.
+</div>
 </div>
 </section>
 
-<section class="section" id="favoris">
-<h2>♡ Mes favoris</h2>
-<div id="liste-favoris" class="result">Aucun favori pour le moment.</div>
-</section>
-
-<footer>KARMA SHOP © 2026<br>LUXURY PRESTIGE EXPERIENCE</footer>
-
-<nav>
-<a href="#"><span>🏠</span>Accueil</a>
-<a href="#catalogues"><span>📖</span>Prospectus</a>
-<a href="#comparateur"><span>⚖️</span>Comparer</a>
-<a href="#restauration"><span>🍽️</span>Sorties</a>
-<a href="#favoris"><span>♡</span>Favoris</a>
-</nav>
+<footer>UNIVERSAL CONTROL • SMART HOME</footer>
 
 <script>
-const lire = cle => {
-try{return JSON.parse(localStorage.getItem(cle)||"[]")}
-catch(e){return []}
+const appareils={
+tv:{
+nom:"TV SAMSUNG",
+icone:"📺",
+description:"SAMSUNG NEO QLED 65",
+boutons:[
+["−","Volume −"],["+","Volume +"],
+["CH−","Chaîne −"],["CH+","Chaîne +"],
+["⌂","Accueil"],["☰","Menu"],
+["HDMI 1","HDMI 1"],["HDMI 2","HDMI 2"]
+],
+extra:["Netflix","YouTube","Source"]
+},
+onkyo:{
+nom:"AMPLI ONKYO",
+icone:"🔊",
+description:"HOME CINEMA ONKYO",
+boutons:[
+["−","Volume −"],["+","Volume +"],
+["MUTE","Muet"],["TV","Entrée TV"],
+["GAME","Entrée GAME"],["BD/DVD","Entrée BD/DVD"]
+],
+extra:["Stereo","Surround","Dolby Atmos"]
+},
+freebox:{
+nom:"FREEBOX POP",
+icone:"📡",
+description:"FREEBOX TV",
+boutons:[
+["−","Volume −"],["+","Volume +"],
+["⌂","Accueil"],["↩","Retour"],
+["▶","Lecture"],["Ⅱ","Pause"]
+],
+extra:["Guide TV","Applications","Recherche"]
+},
+hue:{
+nom:"PHILIPS HUE",
+icone:"💡",
+description:"ÉCLAIRAGE CONNECTÉ",
+boutons:[
+["☀","Allumer"],["◯","Éteindre"],
+["＋","Plus lumineux"],["－","Moins lumineux"],
+["🌅","Ambiance détente"],["🎬","Ambiance cinéma"]
+],
+extra:["Blanc chaud","Blanc froid","Couleur"]
+}
 };
 
-function rechercher(){
-const texte=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll("#products .card").forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(texte)?"":"none";
-});
+let appareilActuel="";
+
+function ouvrir(id){
+appareilActuel=id;
+const a=appareils[id];
+
+document.getElementById("home").style.display="none";
+document.getElementById("remote").style.display="block";
+
+document.getElementById("deviceIcon").textContent=a.icone;
+document.getElementById("deviceName").textContent=a.nom;
+document.getElementById("deviceDescription").textContent=a.description;
+
+document.getElementById("controls").innerHTML=
+a.boutons.map(b=>
+`<button class="ctrl" onclick="action('${b[1]}')">
+${b[0]}<small>${b[1]}</small>
+</button>`
+).join("");
+
+document.getElementById("extraActions").innerHTML=
+a.extra.map(x=>
+`<button onclick="action('${x}')">${x}</button>`
+).join("");
+
+document.getElementById("screenMessage").textContent=
+a.nom+" • PRÊT";
+document.getElementById("notice").textContent=
+"Interface "+a.nom+" : connexion réelle à configurer.";
+window.scrollTo(0,0);
 }
 
-function filtrer(categorie){
-document.querySelectorAll("#products .card").forEach(card=>{
-card.style.display=card.dataset.categorie===categorie?"":"none";
-});
-document.getElementById("titre-produits").textContent="✦ "+categorie.toUpperCase();
-document.getElementById("products").scrollIntoView({behavior:"smooth"});
-document.getElementById("search").value="";
+function accueil(){
+document.getElementById("remote").style.display="none";
+document.getElementById("home").style.display="block";
+window.scrollTo(0,0);
 }
 
-function ajouterFavori(nom){
-let favoris=lire("karmaFavoris");
-if(!favoris.includes(nom))favoris.push(nom);
-localStorage.setItem("karmaFavoris",JSON.stringify(favoris));
-afficherFavoris();
+function action(nom){
+document.getElementById("screenMessage").textContent=
+"COMMANDE : "+nom.toUpperCase();
+document.getElementById("notice").textContent=
+"Commande sélectionnée. L'appareil n'est pas encore connecté.";
 }
-
-function afficherFavoris(){
-const favoris=lire("karmaFavoris");
-document.getElementById("liste-favoris").innerHTML=favoris.length
-?favoris.map(n=>"💚 "+echapper(n)).join("<br>")
-:"Aucun favori pour le moment.";
-}
-
-function comparerPrix(){
-const noms=["Carrefour","Leclerc","Lidl","Auchan"];
-const ids=["carrefour","leclerc","lidl","auchan"];
-const valeurs=ids.map((id,i)=>({
-nom:noms[i],prix:parseFloat(document.getElementById(id).value)
-})).filter(x=>Number.isFinite(x.prix)&&x.prix>0);
-
-if(!valeurs.length){
-document.getElementById("resultatPrix").textContent="Entre au moins un prix valide.";
-return;
-}
-valeurs.sort((a,b)=>a.prix-b.prix);
-const ecart=valeurs[valeurs.length-1].prix-valeurs[0].prix;
-document.getElementById("resultatPrix").innerHTML=
-"<strong>🏆 Meilleur prix : "+valeurs[0].nom+" — "+valeurs[0].prix.toFixed(2)+" €</strong><br>"+
-valeurs.map(x=>x.nom+" : "+x.prix.toFixed(2)+" €").join("<br>")+
-"<br>Écart maximal : "+ecart.toFixed(2)+" €";
-}
-async function chercherMagasinsRadar(){
-
-const statut=document.getElementById("statut-radar");
-const resultat=document.getElementById("resultatRadar");
-
-statut.textContent="Recherche de votre position...";
-resultat.innerHTML="";
-
-if(!navigator.geolocation){
-statut.textContent="GPS indisponible.";
-return;
-}
-
-navigator.geolocation.getCurrentPosition(async position=>{
-
-const lat=position.coords.latitude;
-const lon=position.coords.longitude;
-const rayon=Number(document.getElementById("rayon-radar").value)*1000;
-
-statut.textContent="Position trouvée. Recherche des magasins...";
-
-const requete=`[out:json][timeout:25];
-(
-nwr["shop"](around:${rayon},${lat},${lon});
-nwr["amenity"~"car_repair|fuel"](around:${rayon},${lat},${lon});
-nwr["name"~"Carrefour|Leclerc|Lidl|Auchan|Intermarché|Super U|Boulanger|Electro Dépôt|Electro Depot|Darty|Fnac|Action|IKEA|Gifi|Centrakor|Leroy Merlin|Castorama|Brico Dépôt|Decathlon|Intersport|Norauto|Feu Vert",i](around:${rayon},${lat},${lon});
-);
-out center tags;`;
-(
-node["shop"~"${categories}"](around:${rayon},${lat},${lon});
-way["shop"~"${categories}"](around:${rayon},${lat},${lon});
-node["name"~"${enseignes}",i](around:${rayon},${lat},${lon});
-way["name"~"${enseignes}",i](around:${rayon},${lat},${lon});
-);
-out center tags 150;`;
-
-const endpoints=[
-"https://overpass-api.de/api/interpreter",
-"https://overpass.kumi.systems/api/interpreter",
-"https://overpass.private.coffee/api/interpreter",
-"https://overpass.nchc.org.tw/api/interpreter"
-];
-
-let data=null;
-
-for(const endpoint of endpoints){
-try{
-const response=await fetch(endpoint+"?data="+encodeURIComponent(requete),{
-headers:{"Accept":"application/json"}
-});
-if(!response.ok)continue;
-const json=await response.json();
-if(Array.isArray(json.elements)){
-data=json;
-break;
-}
-}catch(e){}
-}
-
-if(!data){
-statut.textContent="Recherche indisponible. Réessaie.";
-return;
-}
-
-const magasins=(data.elements||[]).map(el=>{
-
-const tags=el.tags||{};
-const pLat=el.lat??el.center?.lat;
-const pLon=el.lon??el.center?.lon;
-
-if(!tags.name||pLat==null||pLon==null)return null;
-
-const adresse=[
-tags["addr:housenumber"],
-tags["addr:street"],
-tags["addr:postcode"],
-tags["addr:city"]||tags["addr:town"]
-].filter(Boolean).join(" ")||"Adresse non renseignée";
-
-return{
-nom:tags.name,
-type:tags.shop||"Magasin",
-adresse:adresse,
-lat:pLat,
-lon:pLon,
-distance:distanceKm(lat,lon,pLat,pLon)
-};
-
-}).filter(Boolean);
-
-const uniques=magasins.filter((m,i,arr)=>
-arr.findIndex(x=>x.nom===m.nom&&x.lat===m.lat)===i
-).sort((a,b)=>a.distance-b.distance);
-
-if(!uniques.length){
-statut.textContent="Aucun magasin trouvé dans ce rayon.";
-return;
-}
-
-statut.textContent=uniques.length+" magasins trouvés autour de vous.";
-
-resultat.innerHTML=uniques.map(m=>{
-const plans="https://maps.apple.com/?daddr="+m.lat+","+m.lon;
-const waze="https://waze.com/ul?ll="+m.lat+","+m.lon+"&navigate=yes";
-
-return `
-<div class="place">
-<div class="place-name">🏬 ${echapper(m.nom)}</div>
-<div class="place-type">${echapper(m.type.replaceAll("_"," "))}</div>
-<div class="place-distance">📍 ${m.distance.toFixed(1)} km</div>
-<div class="place-type">${echapper(m.adresse)}</div>
-<a href="${plans}" target="_blank" rel="noopener"> Plans</a>
-<a href="${waze}" target="_blank" rel="noopener">Waze ↗</a>
-</div>
-`;
-}).join("");
-
-},error=>{
-statut.textContent=error.code===1
-?"Localisation refusée. Autorise Safari."
-:"Impossible de récupérer votre position.";
-},{enableHighAccuracy:false,timeout:4000,maximumAge:300000});
-
-}
-function voirRadar(){
-const offres=[...document.querySelectorAll("#products .card")].filter(c=>c.querySelector(".discount"));
-document.getElementById("resultatRadar").innerHTML=offres.length
-?"✦ Promotions de la sélection :<br>"+offres.map(c=>"• "+echapper(c.querySelector(".product").textContent)+" — "+echapper(c.querySelector(".discount").textContent)).join("<br>")
-:"Aucune réduction indiquée dans la sélection.";
-}
-
-function ajouterArticle(){
-const champ=document.getElementById("nouvelArticle");
-const article=champ.value.trim();
-if(!article)return;
-const liste=lire("karmaCourses");
-liste.push(article);
-localStorage.setItem("karmaCourses",JSON.stringify(liste));
-champ.value="";
-afficherCourses();
-}
-
-function afficherCourses(){
-const liste=lire("karmaCourses");
-document.getElementById("liste-courses").innerHTML=liste.length
-?liste.map((n,i)=>'<div>☐ '+echapper(n)+' <button onclick="supprimerArticle('+i+')">✕</button></div>').join("")
-:"Ta liste est vide.";
-}
-
-function supprimerArticle(i){
-const liste=lire("karmaCourses");
-liste.splice(i,1);
-localStorage.setItem("karmaCourses",JSON.stringify(liste));
-afficherCourses();
-}
-
-function echapper(texte){
-return String(texte).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[c]);
-}
-
-function distanceKm(lat1,lon1,lat2,lon2){
-const R=6371;
-const rad=x=>x*Math.PI/180;
-const dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
-const a=Math.sin(dLat/2)**2+
-Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
-return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
-}
-
-
-
-async function chercherLieux(type){
-    if(type==="loisirs"){
-const recherche=document.getElementById("recherche-loisirs").value.trim().toLowerCase();
-
-if(recherche.includes("bowl") || recherche.includes("b29") || recherche.includes("laser")){
-const resultat=document.getElementById("resultats-loisirs");
-
-resultat.innerHTML=`
-<div class="lieu-card">
-<h3>🎳 B29 Bowling – Laser Game</h3>
-<p>1 rue des Festivités, 31790 Saint-Jory</p>
-<a href="https://www.b29toulouse.fr/" target="_blank">Voir le B29</a>
-<br>
-<a href="https://maps.apple.com/?daddr=1+rue+des+Festivités,+31790+Saint-Jory" target="_blank">Itinéraire Apple Plans</a>
-<br>
-<a href="https://waze.com/ul?q=1+rue+des+Festivités,+31790+Saint-Jory&navigate=yes" target="_blank">Itinéraire Waze</a>
-</div>`;
-return;
-}
-}
-const statut=document.getElementById("statut-"+type);
-const resultat=document.getElementById("resultats-"+type);
-
-statut.textContent="Recherche de votre position...";
-resultat.innerHTML="";
-
-if(!navigator.geolocation){
-statut.textContent="Géolocalisation indisponible.";
-return;
-}
-
-navigator.geolocation.getCurrentPosition(async position=>{
-const lat=position.coords.latitude;
-const lon=position.coords.longitude;
-
-const rayonElement=document.getElementById("rayon-"+type);
-const rayon=rayonElement ? Number(rayonElement.value)*1000 : 20000;
-
-const rechercheElement=document.getElementById("recherche-"+type);
-const rechercheTexte=rechercheElement ? rechercheElement.value.trim().toLowerCase() : "";
-
-
-statut.textContent="Position trouvée. Recherche des établissements...";
-
-
-
-
-
-const filtre=type==="restauration" ? `
-node["amenity"~"restaurant|fast_food|cafe|food_court"](around:10000,${lat},${lon});
-way["amenity"~"restaurant|fast_food|cafe|food_court"](around:10000,${lat},${lon});
-` : type==="cinema" ? `
-node["amenity"="cinema"](around:${rayon},${lat},${lon});
-way["amenity"="cinema"](around:${rayon},${lat},${lon});
-node["leisure"="bowling_alley"](around:${rayon},${lat},${lon});
-way["leisure"="bowling_alley"](around:${rayon},${lat},${lon});
-` : `
-node["leisure"~"park|water_park|golf_course"](around:${rayon},${lat},${lon});
-way["leisure"~"park|water_park|golf_course"](around:${rayon},${lat},${lon});
-node["tourism"~"museum|zoo|theme_park|attraction"](around:${rayon},${lat},${lon});
-way["tourism"~"museum|zoo|theme_park|attraction"](around:${rayon},${lat},${lon});
-`;
-
-
-
-
-
-
-const requete=`[out:json][timeout:30];(${filtre});out center tags;`;
-
-const endpoints=[
-"https://overpass-api.de/api/interpreter",
-"https://overpass.kumi.systems/api/interpreter",
-"https://overpass.private.coffee/api/interpreter",
-"https://overpass.nchc.org.tw/api/interpreter"
-];
-
-let data=null;
-
-for(const endpoint of endpoints){
-try{
-const response=await fetch(endpoint+"?data="+encodeURIComponent(requete),{
-method:"GET",
-headers:{"Accept":"application/json"}
-});
-
-if(!response.ok)continue;
-
-const json=await response.json();
-
-if(Array.isArray(json.elements)){
-data=json;
-break;
-}
-}catch(e){
-continue;
-}
-}
-
-if(!data){
-statut.textContent="Recherche indisponible. Réessaie dans quelques instants.";
-return;
-}
-
-const lieux=(data.elements||[]).map(el=>{
-const tags=el.tags||{};
-const pLat=el.lat??el.center?.lat;
-const pLon=el.lon??el.center?.lon;
-
-if(pLat==null||pLon==null||!tags.name)return null;
-
-const rue=tags["addr:street"]||"";
-const horaires=tags.opening_hours||"Horaires non renseignés";
-const telephone=tags.phone||tags["contact:phone"]||"Téléphone non renseigné";
-const numero=tags["addr:housenumber"]||"";
-const ville=tags["addr:city"]||tags["addr:town"]||tags["addr:village"]||"";
-const code=tags["addr:postcode"]||"";
-
-const adresse=[
-numero,
-rue,
-code,
-ville
-].filter(Boolean).join(" ");
-
-const adresseFinale=adresse||"Adresse à préciser";
-
-return {
-nom:tags.name,
-adresse:adresseFinale,
-horaires:horaires,
-telephone:telephone,
-type:tags.amenity||tags.leisure||tags.tourism||"Lieu",
-lat:pLat,
-lon:pLon,
-distance:distanceKm(lat,lon,pLat,pLon)
-};
-}).filter(Boolean).sort((a,b)=>a.distance-b.distance);
-
-const uniques=lieux.filter((lieu,index,arr)=>
-arr.findIndex(x=>x.nom===lieu.nom&&x.lat===lieu.lat)===index
-).filter(lieu=>
-!rechercheTexte ||
-(lieu.nom+" "+lieu.type+" "+lieu.adresse).toLowerCase().includes(rechercheTexte)
-);
-
-
-
-
-if(!uniques.length){
-statut.textContent="Aucun établissement trouvé dans cette zone.";
-return;
-}
-
-statut.textContent=uniques.length+" établissements trouvés.";
-
-resultat.innerHTML=uniques.map(lieu=>{
-const plans="https://maps.apple.com/?daddr="+lieu.lat+","+lieu.lon;
-const waze="https://waze.com/ul?ll="+lieu.lat+","+lieu.lon+"&navigate=yes";
-
-return `
-<div class="place">
-<div class="place-name">${echapper(lieu.nom)}</div>
-<div class="place-type">${echapper(lieu.type.replaceAll("_"," "))}</div>
-<div class="place-distance">📍 ${lieu.distance.toFixed(1)} km</div>
-<div class="place-type">🏠 ${echapper(lieu.adresse)}</div>
-<div class="place-type">🕒 ${echapper(lieu.horaires)}</div>
-<div class="place-type">☎️ ${echapper(lieu.telephone)}</div>
-<a href="${plans}" target="_blank" rel="noopener"> Plans</a>
-<a href="${waze}" target="_blank" rel="noopener">Waze ↗</a>
-</div>
-`;
-}).join("");
-
-},error=>{
-statut.textContent=error.code===1
-?"Localisation refusée. Autorise Safari."
-:"Impossible de récupérer ta position.";
-},{enableHighAccuracy:false,timeout:4000,maximumAge:300000});
-}
-
-
-
-
-afficherFavoris();
-afficherCourses();
 </script>
+
 </body>
 </html>
+
 
 
