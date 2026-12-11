@@ -8,229 +8,52 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="UNIVERSAL CONTROL">
 <title>UNIVERSAL CONTROL</title>
-
 <style>
 :root{
---bg:#070b13;
---panel:#111b2b;
---blue:#35baff;
---gold:#d6b56f;
---white:#f4f7ff;
---muted:#91a2b9;
+--bg:#070b13;--panel:#111b2b;--blue:#35baff;
+--gold:#d6b56f;--white:#f4f7ff;--muted:#91a2b9;
 }
 *{box-sizing:border-box}
 body{
-margin:0;
-padding:20px 15px 35px;
+margin:0;padding:20px 15px 35px;
 background:radial-gradient(ellipse at top,#142c49,#070b13 65%);
-color:var(--white);
-font-family:Arial,sans-serif;
-min-height:100vh;
+color:var(--white);font-family:Arial,sans-serif;min-height:100vh;
 }
 header{text-align:center;padding:22px 5px}
 .crown{font-size:35px;color:var(--gold)}
-.logo{
-font-size:25px;
-font-weight:900;
-letter-spacing:3px;
-color:var(--gold);
-text-shadow:0 0 18px #d6b56f66;
-}
-.subtitle{
-font-size:9px;
-letter-spacing:4px;
-color:var(--muted);
-margin-top:9px;
-}
-.status{
-display:inline-block;
-margin-top:17px;
-padding:8px 13px;
-border:1px solid #35baff55;
-border-radius:30px;
-color:#75d5ff;
-font-size:10px;
-letter-spacing:1px;
-}
-h2{
-font-size:17px;
-letter-spacing:1px;
-color:var(--gold);
-margin:24px 0 14px;
-}
-.devices{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-}
-.device{
-min-height:135px;
-padding:18px 10px;
-border:1px solid #34516e;
-border-radius:18px;
-background:linear-gradient(145deg,#17283d,#0d1522);
-color:white;
-text-align:center;
-cursor:pointer;
-box-shadow:0 8px 22px #0006;
-}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:var(--gold);text-shadow:0 0 18px #d6b56f66}
+.subtitle{font-size:9px;letter-spacing:4px;color:var(--muted);margin-top:9px}
+.status{display:inline-block;margin-top:17px;padding:8px 13px;border:1px solid #35baff55;border-radius:30px;color:#75d5ff;font-size:10px;letter-spacing:1px}
+h2{font-size:17px;letter-spacing:1px;color:var(--gold);margin:24px 0 14px}
+.devices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.device{min-height:135px;padding:18px 10px;border:1px solid #34516e;border-radius:18px;background:linear-gradient(145deg,#17283d,#0d1522);color:white;text-align:center;cursor:pointer;box-shadow:0 8px 22px #0006}
 .device:active{transform:scale(.97)}
-.device .ico{
-font-size:35px;
-margin-bottom:12px;
-}
-.device strong{
-display:block;
-font-size:12px;
-letter-spacing:1px;
-color:var(--gold);
-}
-.device small{
-display:block;
-margin-top:7px;
-color:var(--muted);
-font-size:10px;
-}
-#remote{
-display:none;
-}
-.panel{
-margin-top:20px;
-padding:20px 15px;
-border:1px solid #34516e;
-border-radius:25px;
-background:linear-gradient(145deg,#14243a,#0b1220);
-box-shadow:0 15px 35px #0008;
-}
-.back{
-background:transparent;
-border:1px solid #536b86;
-color:#dceaff;
-padding:10px 15px;
-border-radius:10px;
-}
-.remote-title{
-text-align:center;
-margin:18px 0;
-}
+.device .ico{font-size:35px;margin-bottom:12px}
+.device strong{display:block;font-size:12px;letter-spacing:1px;color:var(--gold)}
+.device small{display:block;margin-top:7px;color:var(--muted);font-size:10px}
+#remote{display:none}
+.panel{margin-top:20px;padding:20px 15px;border:1px solid #34516e;border-radius:25px;background:linear-gradient(145deg,#14243a,#0b1220);box-shadow:0 15px 35px #0008}
+.back{background:transparent;border:1px solid #536b86;color:#dceaff;padding:10px 15px;border-radius:10px}
+.remote-title{text-align:center;margin:18px 0}
 .remote-title .ico{font-size:42px}
-.remote-title h2{
-margin:8px 0;
-font-size:19px;
-}
-.remote-title p{
-color:var(--muted);
-font-size:11px;
-}
-.screen{
-margin:18px auto;
-max-width:260px;
-padding:15px;
-border:1px solid #35baff66;
-border-radius:15px;
-background:#071321;
-text-align:center;
-color:#75d5ff;
-font-size:11px;
-letter-spacing:2px;
-}
-.power{
-width:65px;
-height:65px;
-border-radius:50%;
-background:linear-gradient(145deg,#ff7777,#a92736);
-color:white;
-font-size:25px;
-border:2px solid #ffaaaa;
-display:block;
-margin:15px auto;
-}
-.controls{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:10px;
-max-width:300px;
-margin:18px auto;
-}
-.ctrl{
-min-height:52px;
-border:1px solid #42617f;
-border-radius:13px;
-background:linear-gradient(145deg,#203852,#111d2d);
-color:white;
-font-size:19px;
-}
-.ctrl small{
-display:block;
-font-size:9px;
-margin-top:4px;
-}
+.remote-title h2{margin:8px 0;font-size:19px}
+.remote-title p{color:var(--muted);font-size:11px}
+.screen{margin:18px auto;max-width:260px;padding:15px;border:1px solid #35baff66;border-radius:15px;background:#071321;text-align:center;color:#75d5ff;font-size:11px;letter-spacing:2px}
+.power{width:65px;height:65px;border-radius:50%;background:linear-gradient(145deg,#ff7777,#a92736);color:white;font-size:25px;border:2px solid #ffaaaa;display:block;margin:15px auto}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:18px auto}
+.ctrl{min-height:52px;border:1px solid #42617f;border-radius:13px;background:linear-gradient(145deg,#203852,#111d2d);color:white;font-size:19px}
+.ctrl small{display:block;font-size:9px;margin-top:4px}
 .ctrl:active{background:#24628a}
-.round{
-width:180px;
-height:180px;
-margin:20px auto;
-border-radius:50%;
-border:2px solid #4aa9dc;
-background:radial-gradient(circle,#233e59,#101a2a);
-display:grid;
-grid-template-columns:1fr 1fr 1fr;
-grid-template-rows:1fr 1fr 1fr;
-align-items:center;
-justify-items:center;
-}
-.round button{
-border:0;
-background:transparent;
-color:white;
-font-size:23px;
-}
-.round .ok{
-width:60px;
-height:60px;
-border:1px solid var(--gold);
-border-radius:50%;
-background:#26374b;
-color:var(--gold);
-font-size:14px;
-font-weight:bold;
-}
-.actions{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px;
-margin-top:15px;
-}
-.actions button{
-padding:13px 5px;
-border:1px solid #42617f;
-border-radius:12px;
-background:#172b40;
-color:white;
-font-size:11px;
-}
-.notice{
-margin-top:20px;
-padding:12px;
-border-radius:12px;
-background:#17283a;
-color:#a8bed3;
-font-size:11px;
-line-height:1.5;
-text-align:center;
-}
-footer{
-text-align:center;
-color:#62748b;
-font-size:9px;
-letter-spacing:2px;
-padding:30px 0 10px;
-}
+.round{width:180px;height:180px;margin:20px auto;border-radius:50%;border:2px solid #4aa9dc;background:radial-gradient(circle,#233e59,#101a2a);display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;align-items:center;justify-items:center}
+.round button{border:0;background:transparent;color:white;font-size:23px}
+.round .ok{width:60px;height:60px;border:1px solid var(--gold);border-radius:50%;background:#26374b;color:var(--gold);font-size:14px;font-weight:bold}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.actions button{padding:13px 5px;border:1px solid #42617f;border-radius:12px;background:#172b40;color:white;font-size:11px}
+.notice{margin-top:20px;padding:12px;border-radius:12px;background:#17283a;color:#a8bed3;font-size:11px;line-height:1.5;text-align:center}
+footer{text-align:center;color:#62748b;font-size:9px;letter-spacing:2px;padding:30px 0 10px}
 </style>
 </head>
-
 <body>
-
 <header>
 <div class="crown">♛</div>
 <div class="logo">UNIVERSAL CONTROL</div>
@@ -240,12 +63,18 @@ padding:30px 0 10px;
 
 <main id="home">
 <h2>MES APPAREILS</h2>
-
 <div class="devices">
-<button class="device" onclick="ouvrir('tv')">
+
+<button class="device" onclick="ouvrir('tvSalon')">
 <div class="ico">📺</div>
-<strong>TV SAMSUNG</strong>
-<small>Neo QLED 65"</small>
+<strong>SAMSUNG TV</strong>
+<small>Salon • Neo QLED 65"</small>
+</button>
+
+<button class="device" onclick="ouvrir('tvVeranda')">
+<div class="ico">📺</div>
+<strong>SAMSUNG TV</strong>
+<small>Véranda</small>
 </button>
 
 <button class="device" onclick="ouvrir('onkyo')">
@@ -265,8 +94,8 @@ padding:30px 0 10px;
 <strong>PHILIPS HUE</strong>
 <small>Éclairage connecté</small>
 </button>
-</div>
 
+</div>
 <div class="notice">
 Sélectionne un appareil pour ouvrir sa télécommande.
 Les connexions réelles seront configurées ensuite.
@@ -276,60 +105,54 @@ Les connexions réelles seront configurées ensuite.
 <section id="remote">
 <div class="panel">
 <button class="back" onclick="accueil()">← RETOUR</button>
-
 <div class="remote-title">
 <div class="ico" id="deviceIcon">📺</div>
 <h2 id="deviceName">TV SAMSUNG</h2>
 <p id="deviceDescription">TÉLÉCOMMANDE</p>
 </div>
-
-<div class="screen" id="screenMessage">
-UNIVERSAL CONTROL
-</div>
-
+<div class="screen" id="screenMessage">UNIVERSAL CONTROL</div>
 <button class="power" onclick="action('Marche / arrêt')">⏻</button>
-
 <div class="controls" id="controls"></div>
-
 <div class="round">
-<button onclick="action('Haut')">▲</button>
-<span></span>
+<button onclick="action('Haut')">▲</button><span></span>
 <button onclick="action('Retour')">↩</button>
 <button onclick="action('Gauche')">◀</button>
 <button class="ok" onclick="action('OK')">OK</button>
 <button onclick="action('Droite')">▶</button>
-<span></span>
-<button onclick="action('Bas')">▼</button>
-<span></span>
+<span></span><button onclick="action('Bas')">▼</button><span></span>
 </div>
-
 <div class="actions" id="extraActions"></div>
-
-<div class="notice" id="notice">
-Commandes visuelles uniquement : connexion de l'appareil à configurer.
-</div>
+<div class="notice" id="notice">Connexion de l'appareil à configurer.</div>
 </div>
 </section>
 
 <footer>UNIVERSAL CONTROL • SMART HOME</footer>
 
 <script>
-const appareils={
-tv:{
-nom:"TV SAMSUNG",
-icone:"📺",
-description:"SAMSUNG NEO QLED 65",
-boutons:[
+const commandesTV=[
 ["−","Volume −"],["+","Volume +"],
 ["CH−","Chaîne −"],["CH+","Chaîne +"],
 ["⌂","Accueil"],["☰","Menu"],
 ["HDMI 1","HDMI 1"],["HDMI 2","HDMI 2"]
-],
+];
+
+const appareils={
+tvSalon:{
+nom:"SAMSUNG TV • SALON",
+icone:"📺",
+description:"NEO QLED 65 • SALON",
+boutons:commandesTV,
+extra:["Netflix","YouTube","Source"]
+},
+tvVeranda:{
+nom:"SAMSUNG TV • VÉRANDA",
+icone:"📺",
+description:"TÉLÉVISEUR SAMSUNG • VÉRANDA",
+boutons:commandesTV,
 extra:["Netflix","YouTube","Source"]
 },
 onkyo:{
-nom:"AMPLI ONKYO",
-icone:"🔊",
+nom:"AMPLI ONKYO",icone:"🔊",
 description:"HOME CINEMA ONKYO",
 boutons:[
 ["−","Volume −"],["+","Volume +"],
@@ -339,8 +162,7 @@ boutons:[
 extra:["Stereo","Surround","Dolby Atmos"]
 },
 freebox:{
-nom:"FREEBOX POP",
-icone:"📡",
+nom:"FREEBOX POP",icone:"📡",
 description:"FREEBOX TV",
 boutons:[
 ["−","Volume −"],["+","Volume +"],
@@ -350,8 +172,7 @@ boutons:[
 extra:["Guide TV","Applications","Recherche"]
 },
 hue:{
-nom:"PHILIPS HUE",
-icone:"💡",
+nom:"PHILIPS HUE",icone:"💡",
 description:"ÉCLAIRAGE CONNECTÉ",
 boutons:[
 ["☀","Allumer"],["◯","Éteindre"],
@@ -367,28 +188,21 @@ let appareilActuel="";
 function ouvrir(id){
 appareilActuel=id;
 const a=appareils[id];
-
 document.getElementById("home").style.display="none";
 document.getElementById("remote").style.display="block";
-
 document.getElementById("deviceIcon").textContent=a.icone;
 document.getElementById("deviceName").textContent=a.nom;
 document.getElementById("deviceDescription").textContent=a.description;
 
 document.getElementById("controls").innerHTML=
 a.boutons.map(b=>
-`<button class="ctrl" onclick="action('${b[1]}')">
-${b[0]}<small>${b[1]}</small>
-</button>`
+`<button class="ctrl" onclick="action('${b[1]}')">${b[0]}<small>${b[1]}</small></button>`
 ).join("");
 
 document.getElementById("extraActions").innerHTML=
-a.extra.map(x=>
-`<button onclick="action('${x}')">${x}</button>`
-).join("");
+a.extra.map(x=>`<button onclick="action('${x}')">${x}</button>`).join("");
 
-document.getElementById("screenMessage").textContent=
-a.nom+" • PRÊT";
+document.getElementById("screenMessage").textContent=a.nom+" • PRÊT";
 document.getElementById("notice").textContent=
 "Interface "+a.nom+" : connexion réelle à configurer.";
 window.scrollTo(0,0);
@@ -407,9 +221,9 @@ document.getElementById("notice").textContent=
 "Commande sélectionnée. L'appareil n'est pas encore connecté.";
 }
 </script>
-
 </body>
 </html>
+
 
 
 
