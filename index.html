@@ -3,226 +3,200 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070b13">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="UNIVERSAL CONTROL">
-<title>UNIVERSAL CONTROL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no">
+<title>KINGSTOM ADVENTURE</title>
 <style>
-:root{
---bg:#070b13;--panel:#111b2b;--blue:#35baff;
---gold:#d6b56f;--white:#f4f7ff;--muted:#91a2b9;
-}
 *{box-sizing:border-box}
-body{
-margin:0;padding:20px 15px 35px;
-background:radial-gradient(ellipse at top,#142c49,#070b13 65%);
-color:var(--white);font-family:Arial,sans-serif;min-height:100vh;
-}
-header{text-align:center;padding:22px 5px}
-.crown{font-size:35px;color:var(--gold)}
-.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:var(--gold);text-shadow:0 0 18px #d6b56f66}
-.subtitle{font-size:9px;letter-spacing:4px;color:var(--muted);margin-top:9px}
-.status{display:inline-block;margin-top:17px;padding:8px 13px;border:1px solid #35baff55;border-radius:30px;color:#75d5ff;font-size:10px;letter-spacing:1px}
-h2{font-size:17px;letter-spacing:1px;color:var(--gold);margin:24px 0 14px}
-.devices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.device{min-height:135px;padding:18px 10px;border:1px solid #34516e;border-radius:18px;background:linear-gradient(145deg,#17283d,#0d1522);color:white;text-align:center;cursor:pointer;box-shadow:0 8px 22px #0006}
-.device:active{transform:scale(.97)}
-.device .ico{font-size:35px;margin-bottom:12px}
-.device strong{display:block;font-size:12px;letter-spacing:1px;color:var(--gold)}
-.device small{display:block;margin-top:7px;color:var(--muted);font-size:10px}
-#remote{display:none}
-.panel{margin-top:20px;padding:20px 15px;border:1px solid #34516e;border-radius:25px;background:linear-gradient(145deg,#14243a,#0b1220);box-shadow:0 15px 35px #0008}
-.back{background:transparent;border:1px solid #536b86;color:#dceaff;padding:10px 15px;border-radius:10px}
-.remote-title{text-align:center;margin:18px 0}
-.remote-title .ico{font-size:42px}
-.remote-title h2{margin:8px 0;font-size:19px}
-.remote-title p{color:var(--muted);font-size:11px}
-.screen{margin:18px auto;max-width:260px;padding:15px;border:1px solid #35baff66;border-radius:15px;background:#071321;text-align:center;color:#75d5ff;font-size:11px;letter-spacing:2px}
-.power{width:65px;height:65px;border-radius:50%;background:linear-gradient(145deg,#ff7777,#a92736);color:white;font-size:25px;border:2px solid #ffaaaa;display:block;margin:15px auto}
-.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:18px auto}
-.ctrl{min-height:52px;border:1px solid #42617f;border-radius:13px;background:linear-gradient(145deg,#203852,#111d2d);color:white;font-size:19px}
-.ctrl small{display:block;font-size:9px;margin-top:4px}
-.ctrl:active{background:#24628a}
-.round{width:180px;height:180px;margin:20px auto;border-radius:50%;border:2px solid #4aa9dc;background:radial-gradient(circle,#233e59,#101a2a);display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;align-items:center;justify-items:center}
-.round button{border:0;background:transparent;color:white;font-size:23px}
-.round .ok{width:60px;height:60px;border:1px solid var(--gold);border-radius:50%;background:#26374b;color:var(--gold);font-size:14px;font-weight:bold}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
-.actions button{padding:13px 5px;border:1px solid #42617f;border-radius:12px;background:#172b40;color:white;font-size:11px}
-.notice{margin-top:20px;padding:12px;border-radius:12px;background:#17283a;color:#a8bed3;font-size:11px;line-height:1.5;text-align:center}
-footer{text-align:center;color:#62748b;font-size:9px;letter-spacing:2px;padding:30px 0 10px}
+body{margin:0;overflow:hidden;background:#102719;color:white;font-family:Arial}
+canvas{display:block}
+#hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}
+.panel{background:#101b15dd;border:1px solid #d6ad55;border-radius:12px;padding:12px}
+b{color:#e8c66c}
+#msg{position:fixed;bottom:115px;left:5%;width:90%;text-align:center}
+#controls{position:fixed;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:end}
+#stick{width:115px;height:115px;border:2px solid #d6ad55;border-radius:50%;background:#17251dcc;touch-action:none;position:relative}
+#nub{position:absolute;left:33px;top:33px;width:45px;height:45px;border-radius:50%;background:#d6ad55}
+button{background:#17251d;border:2px solid #d6ad55;color:white;border-radius:50%;width:68px;height:68px;font-weight:bold}
+#start{position:fixed;inset:0;background:#07130dee;display:grid;place-items:center;text-align:center;padding:20px}
+.card{border:1px solid #d6ad55;border-radius:20px;padding:25px;background:#102319}
+h1{color:#e8c66c;font-size:38px}
+#play{border-radius:30px;width:auto;padding:12px 25px;background:#d6ad55;color:#111}
 </style>
 </head>
 <body>
-<header>
-<div class="crown">♛</div>
-<div class="logo">UNIVERSAL CONTROL</div>
-<div class="subtitle">SMART HOME COMMAND CENTER</div>
-<div class="status">● INTERFACE DE COMMANDE</div>
-</header>
-
-<main id="home">
-<h2>MES APPAREILS</h2>
-<div class="devices">
-
-<button class="device" onclick="ouvrir('tvSalon')">
-<div class="ico">📺</div>
-<strong>SAMSUNG TV</strong>
-<small>Salon • Neo QLED 65"</small>
-</button>
-
-<button class="device" onclick="ouvrir('tvVeranda')">
-<div class="ico">📺</div>
-<strong>SAMSUNG TV</strong>
-<small>Véranda</small>
-</button>
-
-<button class="device" onclick="ouvrir('onkyo')">
-<div class="ico">🔊</div>
-<strong>AMPLI ONKYO</strong>
-<small>Home Cinema</small>
-</button>
-
-<button class="device" onclick="ouvrir('freebox')">
-<div class="ico">📡</div>
-<strong>FREEBOX POP</strong>
-<small>TV & Multimédia</small>
-</button>
-
-<button class="device" onclick="ouvrir('hue')">
-<div class="ico">💡</div>
-<strong>PHILIPS HUE</strong>
-<small>Éclairage connecté</small>
-</button>
-
+<div id="hud">
+ <div class="panel"><b>BOB</b> · Niveau 1<br>❤️ Santé : 100%<br>🐕 Mitraille</div>
+ <div class="panel"><b>MISSION</b><br>Le secret de Kingston<br>Atteindre le temple</div>
 </div>
-<div class="notice">
-Sélectionne un appareil pour ouvrir sa télécommande.
-Les connexions réelles seront configurées ensuite.
+<div id="msg" class="panel">Explore la jungle avec Mitraille !</div>
+<div id="controls">
+ <div id="stick"><div id="nub"></div></div>
+ <div><button id="flair">FLAIR</button> <button id="jump">SAUT</button></div>
 </div>
-</main>
+<div id="start"><div class="card">
+<h1>KINGSTOM<br>ADVENTURE</h1>
+<p>Une aventure commence !<br><b>Bob & Mitraille</b><br>Ta fidèle Labrador chocolat t'accompagne dans la jungle.</p>
+<button id="play">COMMENCER L'AVENTURE</button>
+</div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-<section id="remote">
-<div class="panel">
-<button class="back" onclick="accueil()">← RETOUR</button>
-<div class="remote-title">
-<div class="ico" id="deviceIcon">📺</div>
-<h2 id="deviceName">TV SAMSUNG</h2>
-<p id="deviceDescription">TÉLÉCOMMANDE</p>
-</div>
-<div class="screen" id="screenMessage">UNIVERSAL CONTROL</div>
-<button class="power" onclick="action('Marche / arrêt')">⏻</button>
-<div class="controls" id="controls"></div>
-<div class="round">
-<button onclick="action('Haut')">▲</button><span></span>
-<button onclick="action('Retour')">↩</button>
-<button onclick="action('Gauche')">◀</button>
-<button class="ok" onclick="action('OK')">OK</button>
-<button onclick="action('Droite')">▶</button>
-<span></span><button onclick="action('Bas')">▼</button><span></span>
-</div>
-<div class="actions" id="extraActions"></div>
-<div class="notice" id="notice">Connexion de l'appareil à configurer.</div>
-</div>
-</section>
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x87c9e8);
+scene.fog=new THREE.Fog(0x87c9e8,25,90);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,150);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+document.body.prepend(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x34502b,2));
+const sun=new THREE.DirectionalLight(0xffedc4,2);
+sun.position.set(-12,22,10);scene.add(sun);
 
-<footer>UNIVERSAL CONTROL • SMART HOME</footer>
-
-<script>
-const commandesTV=[
-["−","Volume −"],["+","Volume +"],
-["CH−","Chaîne −"],["CH+","Chaîne +"],
-["⌂","Accueil"],["☰","Menu"],
-["HDMI 1","HDMI 1"],["HDMI 2","HDMI 2"]
-];
-
-const appareils={
-tvSalon:{
-nom:"SAMSUNG TV • SALON",
-icone:"📺",
-description:"NEO QLED 65 • SALON",
-boutons:commandesTV,
-extra:["Netflix","YouTube","Source"]
-},
-tvVeranda:{
-nom:"SAMSUNG TV • VÉRANDA",
-icone:"📺",
-description:"TÉLÉVISEUR SAMSUNG • VÉRANDA",
-boutons:commandesTV,
-extra:["Netflix","YouTube","Source"]
-},
-onkyo:{
-nom:"AMPLI ONKYO",icone:"🔊",
-description:"HOME CINEMA ONKYO",
-boutons:[
-["−","Volume −"],["+","Volume +"],
-["MUTE","Muet"],["TV","Entrée TV"],
-["GAME","Entrée GAME"],["BD/DVD","Entrée BD/DVD"]
-],
-extra:["Stereo","Surround","Dolby Atmos"]
-},
-freebox:{
-nom:"FREEBOX POP",icone:"📡",
-description:"FREEBOX TV",
-boutons:[
-["−","Volume −"],["+","Volume +"],
-["⌂","Accueil"],["↩","Retour"],
-["▶","Lecture"],["Ⅱ","Pause"]
-],
-extra:["Guide TV","Applications","Recherche"]
-},
-hue:{
-nom:"PHILIPS HUE",icone:"💡",
-description:"ÉCLAIRAGE CONNECTÉ",
-boutons:[
-["☀","Allumer"],["◯","Éteindre"],
-["＋","Plus lumineux"],["－","Moins lumineux"],
-["🌅","Ambiance détente"],["🎬","Ambiance cinéma"]
-],
-extra:["Blanc chaud","Blanc froid","Couleur"]
+const material=c=>new THREE.MeshStandardMaterial({color:c});
+function sphere(parent,x,y,z,sx,sy,sz,c){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),material(c));
+ m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m;
 }
+function block(parent,x,y,z,sx,sy,sz,c){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material(c));
+ m.position.set(x,y,z);parent.add(m);return m;
+}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(180,180),material(0x315d32));
+floor.rotation.x=-Math.PI/2;scene.add(floor);
+
+// Jungle
+for(let i=0;i<55;i++){
+ let x=(Math.random()-.5)*85,z=-Math.random()*90;
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.35,3,8),material(0x65452a));
+ trunk.position.set(x,1.5,z);scene.add(trunk);
+ const leaves=new THREE.Mesh(new THREE.ConeGeometry(2,4,7),material(0x26743b));
+ leaves.position.set(x,4,z);scene.add(leaves);
+}
+// Chemin
+const path=new THREE.Mesh(new THREE.PlaneGeometry(7,95),material(0x987c50));
+path.rotation.x=-Math.PI/2;path.position.set(0,.02,-28);scene.add(path);
+
+// Temple
+const temple=new THREE.Group();temple.position.set(0,0,-48);scene.add(temple);
+block(temple,0,1,0,12,2,8,0x81765a);
+block(temple,0,2.7,0,9,1.5,6,0x928568);
+block(temple,0,4,0,6,1.2,4,0xa08c68);
+for(let x of [-4,-1.3,1.3,4]){
+ const p=new THREE.Mesh(new THREE.CylinderGeometry(.35,.45,3,8),material(0xb4a17a));
+ p.position.set(x,1.5,3);temple.add(p);
+}
+
+// Bob
+const bob=new THREE.Group();scene.add(bob);
+sphere(bob,0,1.65,0,.42,.55,.3,0xd4a17e);
+sphere(bob,0,2.12,0,.38,.43,.36,0xe0b28e);
+sphere(bob,0,2.48,0,.43,.16,.4,0xc92d28);
+for(let i=0;i<9;i++){
+ let d=sphere(bob,(i-4)*.085,2.15,-.23,.045,.5,.05,0x38251c);
+ d.rotation.z=(i-4)*.08;
+}
+sphere(bob,0,2.25,.25,.23,.18,.12,0x39251c);
+block(bob,0,1.1,0,.78,.85,.48,0x66533a);
+block(bob,-.23,.38,0,.25,.65,.3,0x51412e);
+block(bob,.23,.38,0,.25,.65,.3,0x51412e);
+block(bob,0,1.15,-.31,.48,.65,.2,0x9b7040);
+
+// Mitraille, Labrador chocolat
+const dog=new THREE.Group();scene.add(dog);
+sphere(dog,0,.62,0,.52,.42,.78,0x542b18);
+sphere(dog,0,.75,.66,.42,.4,.42,0x63351f);
+sphere(dog,0,.57,1.02,.29,.2,.3,0x6e3b23);
+sphere(dog,0,.66,1.27,.12,.09,.1,0x17120f);
+for(let s of [-1,1]){
+ sphere(dog,s*.39,.92,.62,.14,.3,.12,0x4b2417);
+ sphere(dog,s*.18,.83,.98,.045,.05,.04,0x17120f);
+ block(dog,s*.27,.2,-.18,.16,.42,.18,0x4d291a);
+ block(dog,s*.27,.2,.72,.16,.42,.18,0x4d291a);
+}
+const collar=new THREE.Mesh(new THREE.TorusGeometry(.36,.055,8,24),material(0xd6ad55));
+collar.rotation.x=Math.PI/2;collar.position.set(0,.78,.67);dog.add(collar);
+
+// Relique
+const relic=new THREE.Mesh(new THREE.OctahedronGeometry(.55),
+ new THREE.MeshStandardMaterial({color:0xffc72c,metalness:.7,emissive:0x553000}));
+relic.position.set(2,1.6,-43);scene.add(relic);
+
+let started=false,joy={x:0,y:0},vy=0,found=false;
+const msg=document.querySelector('#msg');
+document.querySelector('#play').onclick=()=>{
+ started=true;document.querySelector('#start').style.display='none';
+ msg.textContent='Mitraille remue la queue et part avec Bob !';
 };
+document.querySelector('#flair').onclick=()=>{
+ if(!started)return;
+ if(dog.position.distanceTo(relic.position)<9)
+ msg.textContent='Mitraille a flairé une relique près du temple !';
+ else msg.textContent='Mitraille renifle le sol et cherche une piste…';
+};
+document.querySelector('#jump').onclick=()=>{if(started&&bob.position.y<=0)vy=.19};
 
-let appareilActuel="";
-
-function ouvrir(id){
-appareilActuel=id;
-const a=appareils[id];
-document.getElementById("home").style.display="none";
-document.getElementById("remote").style.display="block";
-document.getElementById("deviceIcon").textContent=a.icone;
-document.getElementById("deviceName").textContent=a.nom;
-document.getElementById("deviceDescription").textContent=a.description;
-
-document.getElementById("controls").innerHTML=
-a.boutons.map(b=>
-`<button class="ctrl" onclick="action('${b[1]}')">${b[0]}<small>${b[1]}</small></button>`
-).join("");
-
-document.getElementById("extraActions").innerHTML=
-a.extra.map(x=>`<button onclick="action('${x}')">${x}</button>`).join("");
-
-document.getElementById("screenMessage").textContent=a.nom+" • PRÊT";
-document.getElementById("notice").textContent=
-"Interface "+a.nom+" : connexion réelle à configurer.";
-window.scrollTo(0,0);
+// Joystick tactile
+const stick=document.querySelector('#stick'),nub=document.querySelector('#nub');
+let active=false;
+function move(e){
+ const r=stick.getBoundingClientRect();
+ let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+ const len=Math.hypot(dx,dy)||1,max=40;
+ if(len>max){dx=dx/len*max;dy=dy/len*max}
+ joy.x=dx/max;joy.y=dy/max;
+ nub.style.transform=`translate(${dx}px,${dy}px)`;
 }
+stick.addEventListener('pointerdown',e=>{active=true;stick.setPointerCapture(e.pointerId);move(e)});
+stick.addEventListener('pointermove',e=>{if(active)move(e)});
+function stop(){active=false;joy={x:0,y:0};nub.style.transform='translate(0,0)'}
+stick.addEventListener('pointerup',stop);
+stick.addEventListener('pointercancel',stop);
 
-function accueil(){
-document.getElementById("remote").style.display="none";
-document.getElementById("home").style.display="block";
-window.scrollTo(0,0);
-}
+const keys={};
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+const clock=new THREE.Clock();
 
-function action(nom){
-document.getElementById("screenMessage").textContent=
-"COMMANDE : "+nom.toUpperCase();
-document.getElementById("notice").textContent=
-"Commande sélectionnée. L'appareil n'est pas encore connecté.";
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.04);
+ if(started){
+  let x=joy.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
+  let z=joy.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
+  const len=Math.hypot(x,z);
+  if(len>1){x/=len;z/=len}
+  bob.position.x+=x*dt*7;
+  bob.position.z+=z*dt*7;
+  bob.position.x=THREE.MathUtils.clamp(bob.position.x,-9,9);
+  bob.position.z=THREE.MathUtils.clamp(bob.position.z,-55,8);
+  vy-=dt*.65;
+  bob.position.y=Math.max(0,bob.position.y+vy);
+  if(bob.position.y===0)vy=0;
+  dog.position.lerp(new THREE.Vector3(bob.position.x,0,bob.position.z+1.9),Math.min(1,dt*2.7));
+  if(Math.hypot(x,z)>.1){
+   bob.rotation.y=Math.atan2(x,z);dog.rotation.y=bob.rotation.y;
+  }
+  if(!found&&dog.position.distanceTo(relic.position)<2.2){
+   found=true;relic.visible=false;
+   msg.textContent='Mitraille a trouvé la relique ! Bravo Mitraille !';
+  }
+ }
+ relic.rotation.y+=dt;
+ relic.position.y=1.6+Math.sin(clock.elapsedTime*2)*.18;
+ camera.position.lerp(new THREE.Vector3(bob.position.x,bob.position.y+3,bob.position.z+8),.08);
+ camera.lookAt(bob.position.x,bob.position.y+1,bob.position.z-4);
+ renderer.render(scene,camera);
 }
+animate();
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
 </script>
 </body>
 </html>
+
 
 
 
